@@ -1,0 +1,102 @@
+<!-- pages/statistics/index.wxml -->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">统计分析</text>
+    <view class="header-right">
+      <t-icon name="filter" size="24" />
+      <t-icon name="chart" size="24" class="chart-icon" />
+    </view>
+  </view>
+  
+  <!-- 时间维度选择标签 -->
+  <view class="tabs-container">
+    <t-tabs value="{{activeTab}}" bind:change="onTabChange">
+      <t-tab-panel wx:for="{{tabs}}" wx:key="index" label="{{item}}" value="{{index}}" />
+    </t-tabs>
+  </view>
+  
+  <!-- 统计数据卡片 -->
+  <view class="statistics-card">
+    <view class="statistics-header">
+      <text class="statistics-title">运营概览</text>
+      <text class="statistics-date">2025-08-18</text>
+    </view>
+    
+    <view class="statistics-grid">
+      <view class="statistics-item">
+        <view class="statistics-value">{{statistics.mileage}}</view>
+        <view class="statistics-label">总里程(公里)</view>
+      </view>
+      <view class="statistics-item">
+        <view class="statistics-value">{{statistics.fuelConsumption}}</view>
+        <view class="statistics-label">油耗(升)</view>
+      </view>
+      <view class="statistics-item">
+        <view class="statistics-value">{{statistics.cost}}</view>
+        <view class="statistics-label">成本(元)</view>
+      </view>
+      <view class="statistics-item">
+        <view class="statistics-value">{{statistics.avgSpeed}}</view>
+        <view class="statistics-label">平均速度(km/h)</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 图表区域 -->
+  <view class="chart-container">
+    <view class="chart-header">
+      <text class="chart-title">里程趋势</text>
+      <view class="chart-legend">
+        <view class="legend-item">
+          <view class="legend-color" style="background-color: #1A73E8;"></view>
+          <text class="legend-text">里程</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-color" style="background-color: #FF9800;"></view>
+          <text class="legend-text">油耗</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 图表占位 -->
+    <view class="chart-placeholder">
+      <text>图表功能开发中...</text>
+    </view>
+  </view>
+  
+  <!-- 车辆列表 -->
+  <view class="vehicle-list">
+    <view class="list-header">
+      <text class="list-title">车辆明细</text>
+      <text class="list-more">查看全部</text>
+    </view>
+    
+    <view 
+      wx:for="{{vehicles}}" 
+      wx:key="id" 
+      class="vehicle-item"
+      bindtap="viewVehicleDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="vehicle-info">
+        <view class="vehicle-name">{{item.plateNumber}}</view>
+        <view class="vehicle-driver">司机: {{item.driver}}</view>
+      </view>
+      <view class="vehicle-data">
+        <view class="data-item">
+          <view class="data-value">{{item.mileage}}km</view>
+          <view class="data-label">里程</view>
+        </view>
+        <view class="data-item">
+          <view class="data-value">{{item.fuelConsumption}}L</view>
+          <view class="data-label">油耗</view>
+        </view>
+        <view class="data-item">
+          <view class="data-value">¥{{item.cost}}</view>
+          <view class="data-label">成本</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

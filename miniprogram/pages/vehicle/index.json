@@ -1,0 +1,16 @@
+{
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-badge": "tdesign-miniprogram/badge/badge",
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "t-button": "tdesign-miniprogram/button/button",
+    "data-overview-card": "/components/data-overview-card/index",
+    "quick-action-card": "/components/quick-action-card/index"
+  },
+  "navigationBarTitleText": "司机运营管理",
+  "navigationBarBackgroundColor": "#f5f3ff",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f5f3ff",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50
+}

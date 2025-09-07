@@ -1,0 +1,174 @@
+    <!-- pages/chargingStation/index.wxml -->
+<view class="container">
+  <!-- 顶部搜索区域 -->
+  <view class="search-box">
+    <t-search
+      value="{{searchValue}}"
+      placeholder="搜索地点、充电站"
+      bind:change="onSearch"
+      center
+      shape="round"
+    />
+    
+    <!-- 视图切换按钮 -->
+    <view class="view-toggle">
+      <view class="toggle-btn {{currentView === 'list' ? 'active' : ''}}" bindtap="switchView" data-view="list">
+        <t-icon name="view-list" size="20" />
+        <text>列表</text>
+      </view>
+      <view class="toggle-btn {{currentView === 'map' ? 'active' : ''}}" bindtap="switchView" data-view="map">
+        <t-icon name="map" size="20" />
+        <text>地图</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 地图视图 -->
+  <view class="map-container" wx:if="{{currentView === 'map'}}">
+    <map 
+      id="chargingStationMap"
+      class="map" 
+      longitude="{{longitude}}" 
+      latitude="{{latitude}}" 
+      scale="{{scale}}" 
+      markers="{{markers}}" 
+      show-location
+      bindmarkertap="onMarkerTap"
+    >
+      <!-- 地图控制按钮 -->
+      <cover-view class="map-controls">
+        <cover-view class="control-btn" bindtap="zoomIn">
+          <cover-view class="control-icon">+</cover-view>
+        </cover-view>
+        <cover-view class="control-btn" bindtap="zoomOut">
+          <cover-view class="control-icon">-</cover-view>
+        </cover-view>
+        <cover-view class="control-btn" bindtap="moveToLocation">
+          <cover-view class="control-icon">⊙</cover-view>
+        </cover-view>
+      </cover-view>
+    </map>
+    
+    <!-- 地图上的充电站信息卡片 -->
+    <view class="station-info-card" wx:if="{{selectedStation && showStationInfo && currentView === 'map'}}">
+      <view class="station-card-header">
+        <view class="station-name">{{selectedStation.name}}</view>
+        <view class="close-btn" bindtap="closeStationInfo">
+          <t-icon name="close" size="20" />
+        </view>
+      </view>
+      <view class="station-address">{{selectedStation.address}}</view>
+      <view class="station-details">
+        <view class="detail-item">
+          <text class="detail-label">充电功率</text>
+          <text class="detail-value">{{selectedStation.power}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">空闲/总数</text>
+          <text class="detail-value">{{selectedStation.availableCount}}/{{selectedStation.totalCount}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">充电价格</text>
+          <text class="detail-value">¥{{selectedStation.price}}/度</text>
+        </view>
+      </view>
+      <view class="station-actions">
+        <view class="action-btn" bindtap="navigateToStation">
+          <t-icon name="location" size="20" />
+          <text>导航</text>
+        </view>
+        <view class="action-btn" bindtap="viewStationDetail" data-id="{{selectedStation.id}}">
+          <t-icon name="chart" size="20" />
+          <text>详情</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 列表视图的筛选区域 -->
+  <block wx:if="{{currentView === 'list'}}">
+    <!-- 服务类型选择 -->
+    <view class="service-types">
+      <view class="service-item active">充电</view>
+      <view class="service-item">快充</view>
+      <view class="service-item">慢充</view>
+      <view class="service-item">维修</view>
+      <view class="service-item">更多服务，敬请期待</view>
+    </view>
+    
+    <!-- 筛选条件 -->
+    <view class="filter-bar">
+      <view class="filter-item" bindtap="selectRegion">
+        <text>{{region}}</text>
+        <t-icon name="chevron-down" size="16" />
+      </view>
+      <view class="filter-item" bindtap="selectSort">
+        <text>{{selectedSort}}</text>
+        <t-icon name="chevron-down" size="16" />
+      </view>
+      <view class="filter-item" bindtap="selectBrand">
+        <text>{{selectedBrand}}</text>
+        <t-icon name="chevron-down" size="16" />
+      </view>
+      <view class="filter-item" bindtap="selectFilter">
+        <text>{{selectedFilter}}</text>
+        <t-icon name="chevron-down" size="16" />
+      </view>
+    </view>
+  </block>
+  
+  <!-- 城市列表 (列表视图) -->
+  <view class="city-list" wx:if="{{currentView === 'list'}}">
+    <scroll-view scroll-y class="city-sidebar">
+      <view 
+        wx:for="{{cities}}" 
+        wx:key="index" 
+        class="city-item {{selectedCity === item ? 'active' : ''}}"
+        bindtap="selectCity"
+        data-city="{{item}}"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+    
+    <!-- 充电站列表 -->
+    <view class="station-list">
+      <view class="region-title">{{selectedCity}}-{{selectedCity === '龙岗区' ? '深圳市' : selectedCity}}</view>
+      
+      <view 
+        wx:for="{{chargingStations}}" 
+        wx:key="id" 
+        class="station-card"
+        bindtap="viewStationDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="station-header">
+          <view class="station-name">{{item.name}}</view>
+          <view class="station-distance">
+            <t-tag theme="primary" variant="light" size="small">距离最近</t-tag>
+            {{item.distance}}km
+          </view>
+        </view>
+        
+        <view class="station-address">{{item.address}}</view>
+        
+        <view class="station-info">
+          <view class="power-info">
+            <text class="power-value">{{item.power}}</text>
+            <text class="available-count">空闲 {{item.availableCount}}/{{item.totalCount}}</text>
+          </view>
+        </view>
+        
+        <view class="station-price">
+          <view class="price-info">
+            <text class="price-label">充电价 ¥</text>
+            <text class="price-value">{{item.price}}</text>
+            <text class="price-original">原价 ¥ {{item.originalPrice}}</text>
+            <text class="price-discount">直降{{item.discount}}元</text>
+          </view>
+          <view class="detail-btn">详情</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

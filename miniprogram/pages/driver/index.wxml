@@ -1,0 +1,265 @@
+<!-- pages/driver/index.wxml - 司机专属页面 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-title">司机工作台</view>
+    <view class="header-subtitle">管理您的运输任务和收入</view>
+  </view>
+
+  <!-- 今日数据 -->
+  <view class="today-section">
+    <view class="section-title">今日数据</view>
+    <view class="today-grid">
+      <view class="today-card">
+        <view class="today-number">{{todayData.orders}}</view>
+        <view class="today-label">订单数</view>
+      </view>
+      <view class="today-card">
+        <view class="today-number">{{todayData.income}}</view>
+        <view class="today-label">收入(元)</view>
+      </view>
+      <view class="today-card">
+        <view class="today-number">{{todayData.mileage}}</view>
+        <view class="today-label">里程(km)</view>
+      </view>
+      <view class="today-card">
+        <view class="today-number">{{todayData.workHours}}</view>
+        <view class="today-label">工时(h)</view>
+    </view>
+  </view>
+</view>
+
+<!-- 超级管理员面板 -->
+<super-admin-panel></super-admin-panel>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="section-title">快捷操作</view>
+    <view class="actions-grid">
+      <view class="action-item" bindtap="takeOrder">
+        <view class="action-icon" style="color: #0052D9;">
+          <t-icon name="add-circle" size="48rpx" />
+        </view>
+        <text class="action-text">接单</text>
+      </view>
+      <view class="action-item" bindtap="navigation">
+        <view class="action-icon" style="color: #00A870;">
+          <t-icon name="location" size="48rpx" />
+        </view>
+        <text class="action-text">导航</text>
+      </view>
+      <view class="action-item" bindtap="uploadReceipt">
+        <view class="action-icon" style="color: #E37318;">
+          <t-icon name="upload" size="48rpx" />
+        </view>
+        <text class="action-text">上传回单</text>
+      </view>
+      <view class="action-item" bindtap="viewIncome">
+        <view class="action-icon" style="color: #8B5CF6;">
+          <t-icon name="money" size="48rpx" />
+        </view>
+        <text class="action-text">收入查询</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的订单 -->
+  <view class="order-section">
+    <view class="section-header">
+      <view class="section-title">我的订单</view>
+      <view class="section-more" bindtap="takeOrder">
+        <text>查看全部</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="order-list">
+      <view 
+        wx:for="{{orderList}}" 
+        wx:key="id"
+        class="order-card"
+        data-id="{{item.id}}"
+        bindtap="viewOrderDetail"
+      >
+        <view class="order-header">
+          <view class="order-no">{{item.orderNo}}</view>
+          <view class="order-status {{item.status}}">
+            <text wx:if="{{item.status === 'pending'}}">待开始</text>
+            <text wx:elif="{{item.status === 'in_transit'}}">运输中</text>
+            <text wx:else>已完成</text>
+          </view>
+        </view>
+        <view class="order-shipper">货主：{{item.shipperName}}</view>
+        <view class="order-cargo">{{item.cargoTitle}}</view>
+        <view class="order-route">
+          <text class="origin">{{item.origin}}</text>
+          <t-icon name="arrow-right" size="24rpx" color="#666" />
+          <text class="destination">{{item.destination}}</text>
+        </view>
+        <view class="order-details">
+          <view class="detail-row">
+            <text class="label">货物类型：</text>
+            <text class="value">{{item.cargoType}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">重量：</text>
+            <text class="value">{{item.weight}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">运费：</text>
+            <text class="value income">{{item.income}}</text>
+          </view>
+        </view>
+        
+        <!-- 运输进度 -->
+        <view class="order-progress" wx:if="{{item.status === 'in_transit'}}">
+          <view class="progress-label">运输进度</view>
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{item.progress}}%"></view>
+          </view>
+          <view class="progress-text">{{item.progress}}%</view>
+        </view>
+
+        <view class="order-time">
+          <text class="start-time">开始时间：{{item.startTime}}</text>
+          <text class="estimated-arrival">预计到达：{{item.estimatedArrival}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="order-actions">
+          <view 
+            wx:if="{{item.status === 'pending'}}"
+            class="action-btn primary"
+            data-id="{{item.id}}"
+            bindtap="startTransport"
+            catchtap="startTransport"
+          >
+            开始运输
+          </view>
+          <view 
+            wx:elif="{{item.status === 'in_transit'}}"
+            class="action-btn success"
+            data-id="{{item.id}}"
+            bindtap="completeTransport"
+            catchtap="completeTransport"
+          >
+            完成运输
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 车辆状态 -->
+  <view class="vehicle-section">
+    <view class="section-header">
+      <view class="section-title">车辆状态</view>
+      <view class="section-more" bindtap="vehicleManagement">
+        <text>车辆管理</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="vehicle-card">
+      <view class="vehicle-header">
+        <view class="vehicle-plate">{{vehicleInfo.plateNumber}}</view>
+        <view class="vehicle-status {{vehicleInfo.status}}">
+          <text wx:if="{{vehicleInfo.status === 'running'}}">行驶中</text>
+          <text wx:elif="{{vehicleInfo.status === 'stopped'}}">停驶</text>
+          <text wx:else>离线</text>
+        </view>
+      </view>
+      <view class="vehicle-info">
+        <view class="info-row">
+          <text class="label">车型：</text>
+          <text class="value">{{vehicleInfo.vehicleType}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">载重：</text>
+          <text class="value">{{vehicleInfo.loadCapacity}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">燃料：</text>
+          <text class="value">{{vehicleInfo.fuelType}}</text>
+        </view>
+      </view>
+      <view class="vehicle-location">
+        <t-icon name="location" size="24rpx" color="#666" />
+        <text>{{vehicleInfo.currentLocation}}</text>
+      </view>
+      <view class="vehicle-stats">
+        <view class="stat-item">
+          <text class="stat-label">当前速度</text>
+          <text class="stat-value">{{vehicleInfo.speed}} km/h</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">油量</text>
+          <text class="stat-value">{{vehicleInfo.fuelLevel}}%</text>
+        </view>
+      </view>
+      <view class="vehicle-footer">
+        <text class="maintenance-info">上次保养：{{vehicleInfo.lastMaintenance}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收入统计 -->
+  <view class="income-section">
+    <view class="section-header">
+      <view class="section-title">收入统计</view>
+      <view class="section-more" bindtap="viewIncome">
+        <text>详细统计</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="income-stats">
+      <view class="income-item">
+        <view class="income-period">今日</view>
+        <view class="income-amount">¥{{incomeStats.today}}</view>
+      </view>
+      <view class="income-item">
+        <view class="income-period">本周</view>
+        <view class="income-amount">¥{{incomeStats.week}}</view>
+      </view>
+      <view class="income-item">
+        <view class="income-period">本月</view>
+        <view class="income-amount">¥{{incomeStats.month}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 常用功能 -->
+  <view class="common-functions">
+    <view class="section-title">常用功能</view>
+    <view class="function-list">
+      <view class="function-item" bindtap="costRecord">
+        <view class="function-icon" style="color: #0052D9;">
+          <t-icon name="money" size="40rpx" />
+        </view>
+        <view class="function-content">
+          <view class="function-title">成本记录</view>
+          <view class="function-desc">记录油费、过路费等成本</view>
+        </view>
+        <t-icon name="chevron-right" size="32rpx" color="#ccc" />
+      </view>
+      <view class="function-item" bindtap="maintenanceReport">
+        <view class="function-icon" style="color: #E37318;">
+          <t-icon name="tools" size="40rpx" />
+        </view>
+        <view class="function-content">
+          <view class="function-title">维修申报</view>
+          <view class="function-desc">申报车辆维修和保养</view>
+        </view>
+        <t-icon name="chevron-right" size="32rpx" color="#ccc" />
+      </view>
+      <view class="function-item" bindtap="contactService">
+        <view class="function-icon" style="color: #00A870;">
+          <t-icon name="service" size="40rpx" />
+        </view>
+        <view class="function-content">
+          <view class="function-title">联系客服</view>
+          <view class="function-desc">遇到问题联系客服</view>
+        </view>
+        <t-icon name="chevron-right" size="32rpx" color="#ccc" />
+      </view>
+    </view>
+  </view>
+</view>

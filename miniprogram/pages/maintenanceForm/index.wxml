@@ -1,0 +1,84 @@
+<!-- pages/maintenanceForm/index.wxml -->
+<view class="maintenance-form-container">
+  <t-navbar title="添加维修记录" left-arrow bind:go-back="cancel">
+    <sync-status slot="right" status="{{syncStatus}}" bind:tap="showSyncStatus" />
+  </t-navbar>
+  
+  <view class="form-content">
+    <t-cell-group>
+      <!-- 车辆选择 -->
+      <t-cell title="选择车辆" required hover arrow>
+        <t-picker
+          slot="footer"
+          value="{{formData.vehicleId}}"
+          mode="selector"
+          range="{{vehicleOptions}}"
+          range-key="label"
+          bind:change="onVehicleChange"
+        />
+      </t-cell>
+      
+      <!-- 维修日期 -->
+      <t-cell title="维修日期" required hover arrow>
+        <t-date-time-picker
+          slot="footer"
+          mode="date"
+          value="{{formData.date}}"
+          bind:change="onDateChange"
+        />
+      </t-cell>
+      
+      <!-- 维修类型 -->
+      <t-cell title="维修类型" required hover arrow>
+        <t-picker
+          slot="footer"
+          value="{{formData.type}}"
+          mode="selector"
+          range="{{typeOptions}}"
+          range-key="label"
+          bind:change="onTypeChange"
+        />
+      </t-cell>
+      
+      <!-- 维修描述 -->
+      <t-cell title="维修描述" hover>
+        <t-textarea
+          slot="footer"
+          value="{{formData.description}}"
+          placeholder="请输入维修详情描述"
+          maxlength="200"
+          indicator
+          bind:change="onDescriptionInput"
+        />
+      </t-cell>
+      
+      <!-- 维修费用 -->
+      <t-cell title="维修费用" required hover>
+        <t-input
+          slot="footer"
+          value="{{formData.cost}}"
+          placeholder="请输入维修费用"
+          type="digit"
+          suffix="元"
+          bind:change="onCostInput"
+        />
+      </t-cell>
+      
+      <!-- 维修厂 -->
+      <t-cell title="维修厂" hover>
+        <t-input
+          slot="footer"
+          value="{{formData.garage}}"
+          placeholder="请输入维修厂名称"
+          bind:change="onGarageInput"
+        />
+      </t-cell>
+    </t-cell-group>
+    
+    <!-- 提交按钮 -->
+    <view class="form-buttons">
+      <t-button theme="light" size="large" block bind:tap="cancel">取消</t-button>
+      <t-button theme="primary" size="large" block bind:tap="submitForm">提交</t-button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,241 @@
+<!-- pages/vehicle/index.wxml -->
+<view class="driver-operation-container">
+  <!-- 顶部状态栏 -->
+  <view class="header-status-bar">
+    <view class="driver-info">
+      <view class="avatar-container">
+        <image class="driver-avatar" src="/images/default-avatar.png" mode="aspectFill" />
+        <view class="online-indicator"></view>
+      </view>
+      <view class="driver-details">
+        <text class="driver-name">王师傅</text>
+        <view class="driver-status-container">
+          <text class="driver-status">在线</text>
+          <text class="driver-earnings">今日: ¥580</text>
+        </view>
+      </view>
+    </view>
+    <view class="header-actions">
+      <view class="notification-container">
+        <t-icon name="notification" size="24" class="notification-icon" />
+        <t-badge count="3" class="notification-badge" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 欢迎信息卡片 -->
+  <view class="welcome-card glass-card">
+    <view class="welcome-content">
+      <text class="welcome-subtitle highlight">今日已完成 3 单</text>
+    </view>
+    <view class="welcome-actions">
+      <view class="action-btn" bindtap="navigateToOrderCenter">
+        <t-icon name="assignment" size="20" />
+        <text>接单</text>
+      </view>
+      <view class="action-btn" bindtap="openScanner">
+        <t-icon name="scan" size="20" />
+        <text>扫码</text>
+      </view>
+      <view class="action-btn" bindtap="openNavigation">
+        <t-icon name="location" size="20" />
+        <text>导航</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据概览卡片 -->
+  <view class="data-overview">
+    <data-overview-card
+      type="earnings"
+      value="¥{{dataOverview.monthlyEarnings}}"
+      label="本月收益"
+      trend="{{dataOverview.earningsChange}}"
+      loading="{{overviewLoading}}"
+      navigate-to="/pages/earnings/index"
+      bind:cardtap="onOverviewCardTap"
+      bind:datarefresh="onDataRefresh">
+    </data-overview-card>
+
+    <data-overview-card
+      type="cost"
+      value="¥{{dataOverview.monthlyCost}}"
+      label="本月成本"
+      trend="{{dataOverview.costChange}}"
+      loading="{{overviewLoading}}"
+      navigate-to="/pages/costManagement/index"
+      bind:cardtap="onOverviewCardTap"
+      bind:datarefresh="onDataRefresh">
+    </data-overview-card>
+
+    <data-overview-card
+      type="completion"
+      value="{{dataOverview.completionRate}}%"
+      label="完成率"
+      trend="{{dataOverview.rateChange}}"
+      loading="{{overviewLoading}}"
+      navigate-to="/pages/orderStats/index"
+      bind:cardtap="onOverviewCardTap"
+      bind:datarefresh="onDataRefresh">
+    </data-overview-card>
+  </view>
+
+  <!-- 快捷操作区 -->
+  <view class="quick-actions">
+    <text class="section-title">快捷操作</text>
+    <view class="actions-grid">
+      <quick-action-card
+        icon-name="camera"
+        icon-type="cost-record"
+        label="拍照记账"
+        description="快速记录费用"
+        navigate-to="/pages/costRecord/index"
+        badge-count="{{quickActions.costRecord.badge}}"
+        bind:actiontap="onQuickActionTap">
+      </quick-action-card>
+
+      <quick-action-card
+        icon-name="assignment"
+        icon-type="order-center"
+        label="接单中心"
+        description="查看可接订单"
+        navigate-to="/pages/orderCenter/index"
+        badge-count="{{quickActions.orderCenter.badge}}"
+        show-status="{{quickActions.orderCenter.hasNewOrders}}"
+        status-type="info"
+        bind:actiontap="onQuickActionTap">
+      </quick-action-card>
+
+      <quick-action-card
+        icon-name="tools"
+        icon-type="maintenance"
+        label="维修申报"
+        description="提交维修申请"
+        navigate-to="/pages/maintenanceForm/index"
+        badge-count="{{quickActions.maintenance.badge}}"
+        bind:actiontap="onQuickActionTap">
+      </quick-action-card>
+
+      <quick-action-card
+        icon-name="chart-bar"
+        icon-type="analysis"
+        label="数据分析"
+        description="查看运营报表"
+        navigate-to="/pages/dataAnalysis/index"
+        bind:actiontap="onQuickActionTap">
+      </quick-action-card>
+
+      <quick-action-card
+        icon-name="location"
+        icon-type="route"
+        label="路线优化"
+        description="智能路径规划"
+        navigate-to="/pages/routeOptimization/index"
+        bind:actiontap="onQuickActionTap">
+      </quick-action-card>
+
+      <quick-action-card
+        icon-name="local-gas-station"
+        icon-type="fuel"
+        label="加油管理"
+        description="油费记录统计"
+        navigate-to="/pages/fuelManagement/index"
+        bind:actiontap="onQuickActionTap">
+      </quick-action-card>
+
+      <quick-action-card
+        icon-name="search"
+        icon-type="inspection"
+        label="车辆检查"
+        description="日常检查记录"
+        navigate-to="/pages/vehicleInspection/index"
+        bind:actiontap="onQuickActionTap">
+      </quick-action-card>
+
+      <quick-action-card
+        icon-name="service"
+        icon-type="service"
+        label="客服中心"
+        description="在线客服支持"
+        navigate-to="/pages/customerService/index"
+        bind:actiontap="onQuickActionTap">
+      </quick-action-card>
+    </view>
+  </view>
+
+  <!-- 待处理任务 -->
+  <view class="pending-tasks">
+    <view class="section-header">
+      <text class="section-title">待处理任务</text>
+      <text class="task-count">(2)</text>
+    </view>
+    
+    <view class="task-list">
+      <view class="task-item glass-card">
+        <view class="task-icon">
+          <t-icon name="local-shipping" size="20" />
+        </view>
+        <view class="task-content">
+          <text class="task-title">北京→上海</text>
+          <text class="task-subtitle">预计收益: ¥280</text>
+          <view class="task-tags">
+            <t-tag size="small" variant="light" theme="primary">紧急</t-tag>
+            <t-tag size="small" variant="light" theme="success">高收益</t-tag>
+          </view>
+        </view>
+        <view class="task-actions">
+          <t-button size="small" theme="primary" bindtap="acceptOrder" data-id="order1">接单</t-button>
+        </view>
+      </view>
+
+      <view class="task-item glass-card">
+        <view class="task-icon">
+          <t-icon name="local-shipping" size="20" />
+        </view>
+        <view class="task-content">
+          <text class="task-title">上海→杭州</text>
+          <text class="task-subtitle">预计收益: ¥150</text>
+          <view class="task-tags">
+            <t-tag size="small" variant="light" theme="warning">普通</t-tag>
+          </view>
+        </view>
+        <view class="task-actions">
+          <t-button size="small" theme="primary" bindtap="acceptOrder" data-id="order2">接单</t-button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单动态流 -->
+  <view class="order-timeline">
+    <text class="section-title">最近动态</text>
+    <view class="timeline-list">
+      <view class="timeline-item">
+        <view class="timeline-dot completed"></view>
+        <view class="timeline-content glass-card">
+          <text class="timeline-title">订单已完成</text>
+          <text class="timeline-desc">深圳→广州 货物已送达</text>
+          <text class="timeline-time">2小时前</text>
+        </view>
+      </view>
+
+      <view class="timeline-item">
+        <view class="timeline-dot in-progress"></view>
+        <view class="timeline-content glass-card">
+          <text class="timeline-title">费用已记录</text>
+          <text class="timeline-desc">高速费 ¥45 已自动识别</text>
+          <text class="timeline-time">4小时前</text>
+        </view>
+      </view>
+
+      <view class="timeline-item">
+        <view class="timeline-dot pending"></view>
+        <view class="timeline-content glass-card">
+          <text class="timeline-title">维修申请</text>
+          <text class="timeline-desc">轮胎更换申请待审核</text>
+          <text class="timeline-time">1天前</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- 顶部品牌区域 -->
+  <view class="brand-header">
+    <view class="brand-logo">
+      <t-icon name="truck" size="80" color="#0052D9" />
+    </view>
+    <view class="brand-title">智能物流管理平台</view>
+    <view class="brand-subtitle">多角色智能物流管理系统</view>
+  </view>
+
+  <!-- 登录卡片 -->
+  <view class="login-card">
+    <view class="card-title">欢迎登录</view>
+    
+    <!-- 手机号快捷登录 -->
+    <view class="login-method">
+      <view 
+        class="login-btn primary-btn"
+        bind:tap="getPhoneNumber"
+        data-loading="{{phoneLoading}}"
+      >
+        <t-icon name="mobile" size="20" color="white" />
+        <text>手机号快捷登录</text>
+        <t-loading wx:if="{{phoneLoading}}" size="20" color="white" />
+      </view>
+      <view class="method-desc">点击直接获取手机号登录</view>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="divider">
+      <view class="divider-line"></view>
+      <view class="divider-text">或</view>
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- 微信授权登录 -->
+    <view class="login-method">
+      <view 
+        class="login-btn wechat-btn"
+        bind:tap="wechatLogin"
+        data-loading="{{wechatLoading}}"
+      >
+        <t-icon name="logo-wechat" size="20" color="#07C160" />
+        <text>微信授权登录</text>
+        <t-loading wx:if="{{wechatLoading}}" size="20" color="#07C160" />
+      </view>
+      <view class="method-desc">使用微信账号快速登录</view>
+    </view>
+
+    <!-- 内测说明 -->
+    <view class="beta-notice">
+      <t-icon name="info-circle" size="16" color="#FF8800" />
+      <text>内测版本 - 验证码统一为 8888</text>
+    </view>
+
+    <!-- 内测入口 -->
+    <view class="admin-entrance">
+      <view 
+        class="admin-btn"
+        bind:tap="quickAdminLogin"
+      >
+        <t-icon name="setting" size="18" color="#667eea" />
+        <text>内测管理员入口</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部协议 -->
+  <view class="footer">
+    <view class="agreement">
+      登录即表示同意
+      <text class="link">《用户协议》</text>
+      和
+      <text class="link">《隐私政策》</text>
+    </view>
+  </view>
+</view>
+
+<!-- 超级管理员面板 -->
+<super-admin-panel></super-admin-panel>

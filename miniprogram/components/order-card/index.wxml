@@ -1,0 +1,134 @@
+<!-- components/order-card/index.wxml -->
+<view 
+  class="order-card glass-card {{mode === 'compact' ? 'compact-mode' : ''}} {{mode === 'detail' ? 'detail-mode' : ''}}"
+  bindtap="onCardTap">
+  
+  <!-- 订单头部 -->
+  <view class="order-header">
+    <view class="order-info">
+      <text class="order-no">{{order.orderNo}}</text>
+      <view 
+        class="order-status" 
+        style="color: {{getStatusColor(order.status)}}; background: {{getStatusBgColor(order.status)}};">
+        <text>{{order.statusName}}</text>
+      </view>
+    </view>
+    <view class="order-amount">
+      <text class="amount-value">¥{{order.amount}}</text>
+      <text class="order-time" wx:if="{{mode !== 'compact'}}">{{order.time}}</text>
+    </view>
+  </view>
+  
+  <!-- 订单内容 -->
+  <view class="order-content">
+    <!-- 路线信息 -->
+    <view class="route-info">
+      <view class="location-item">
+        <view class="location-dot start-dot"></view>
+        <text class="location-text">{{order.startLocation}}</text>
+      </view>
+      <view class="route-line" wx:if="{{mode !== 'compact'}}"></view>
+      <view class="location-item">
+        <view class="location-dot end-dot"></view>
+        <text class="location-text">{{order.endLocation}}</text>
+      </view>
+    </view>
+    
+    <!-- 订单元信息 -->
+    <view class="order-meta" wx:if="{{mode !== 'compact'}}">
+      <view class="meta-item">
+        <t-icon name="user" size="12" />
+        <text>{{order.customerName}}</text>
+      </view>
+      <view class="meta-item">
+        <t-icon name="time" size="12" />
+        <text>{{formatDuration(order.duration)}}</text>
+      </view>
+      <view class="meta-item">
+        <t-icon name="location" size="12" />
+        <text>{{formatDistance(order.distance)}}</text>
+      </view>
+      <view wx:if="{{order.isUrgent}}" class="urgent-tag">
+        <t-icon name="error-circle" size="12" />
+        <text>紧急</text>
+      </view>
+    </view>
+    
+    <!-- 订单备注 -->
+    <view wx:if="{{order.remark && mode === 'detail'}}" class="order-remark">
+      <t-icon name="chat" size="12" />
+      <text>{{order.remark}}</text>
+    </view>
+    
+    <!-- 预约时间 -->
+    <view wx:if="{{order.appointmentTime && mode === 'detail'}}" class="appointment-time">
+      <t-icon name="calendar" size="12" />
+      <text>预约时间：{{order.appointmentTime}}</text>
+    </view>
+  </view>
+  
+  <!-- 订单操作 -->
+  <view class="order-actions" wx:if="{{showActions}}">
+    <!-- 待接单状态 -->
+    <view wx:if="{{order.status === 'pending'}}" class="action-buttons">
+      <t-button theme="default" size="small" bindtap="onCancelOrder">
+        取消
+      </t-button>
+      <t-button theme="primary" size="small" bindtap="onAcceptOrder">
+        接单
+      </t-button>
+    </view>
+    
+    <!-- 已接单状态 -->
+    <view wx:elif="{{order.status === 'accepted'}}" class="action-buttons">
+      <t-button theme="default" size="small" bindtap="onContactCustomer">
+        联系客户
+      </t-button>
+      <t-button theme="primary" size="small" bindtap="onStartService">
+        开始服务
+      </t-button>
+    </view>
+    
+    <!-- 进行中状态 -->
+    <view wx:elif="{{order.status === 'inProgress'}}" class="action-buttons">
+      <t-button theme="default" size="small" bindtap="onContactCustomer">
+        联系客户
+      </t-button>
+      <t-button theme="primary" size="small" bindtap="onCompleteOrder">
+        完成订单
+      </t-button>
+    </view>
+    
+    <!-- 已完成状态 -->
+    <view wx:elif="{{order.status === 'completed'}}" class="action-buttons">
+      <view class="rating-display" wx:if="{{order.rating}}">
+        <t-rate value="{{order.rating}}" size="16" readonly />
+        <text class="rating-text">{{order.rating}}</text>
+      </view>
+      <t-button theme="default" size="small" bindtap="onContactCustomer">
+        联系客户
+      </t-button>
+      <t-button wx:if="{{mode === 'detail'}}" theme="primary" variant="outline" size="small" bindtap="onViewDetail">
+        查看详情
+      </t-button>
+    </view>
+    
+    <!-- 已取消状态 -->
+    <view wx:elif="{{order.status === 'cancelled'}}" class="action-buttons">
+      <text class="cancel-reason">订单已取消</text>
+      <t-button wx:if="{{mode === 'detail'}}" theme="default" size="small" bindtap="onViewDetail">
+        查看详情
+      </t-button>
+    </view>
+  </view>
+  
+  <!-- 紧急订单标识 -->
+  <view wx:if="{{order.isUrgent}}" class="urgent-indicator">
+    <t-icon name="error-circle" size="16" />
+  </view>
+  
+  <!-- 特殊需求标识 -->
+  <view wx:if="{{order.hasSpecialRequests}}" class="special-indicator">
+    <t-icon name="star" size="14" />
+  </view>
+</view>

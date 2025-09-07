@@ -1,0 +1,101 @@
+<view class="role-menu {{customClass}}">
+  <!-- 角色标识 -->
+  <view wx:if="{{showRoleTag && roleInfo}}" class="role-tag">
+    <view class="role-icon" style="color: {{roleInfo.color || '#0052D9'}}">
+      <t-icon name="{{roleInfo.icon || 'user'}}" size="32rpx" />
+    </view>
+    <text class="role-name">{{roleInfo.name}}工作台</text>
+  </view>
+
+  <!-- 网格菜单 -->
+  <view wx:if="{{type === 'grid'}}" class="menu-grid" style="grid-template-columns: repeat({{columns}}, 1fr);">
+    <view 
+      wx:for="{{menus}}" 
+      wx:key="id"
+      class="menu-item grid-item"
+      data-menu="{{item}}"
+      bindtap="onMenuTap"
+    >
+      <view class="menu-icon">
+        <t-icon name="{{item.icon}}" size="48rpx" color="{{item.color || '#0052D9'}}" />
+      </view>
+      <text class="menu-name">{{item.name}}</text>
+      
+      <!-- 新功能标识 -->
+      <view wx:if="{{item.isNew}}" class="new-badge">
+        <t-tag theme="danger" size="small">新</t-tag>
+      </view>
+      
+      <!-- 权限标识 -->
+      <view wx:if="{{item.vip}}" class="vip-badge">
+        <t-icon name="crown" size="24rpx" color="#FFD700" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 列表菜单 -->
+  <view wx:if="{{type === 'list'}}" class="menu-list">
+    <view 
+      wx:for="{{menus}}" 
+      wx:key="id"
+      class="menu-item list-item"
+      data-menu="{{item}}"
+      bindtap="onMenuTap"
+    >
+      <view class="item-left">
+        <view class="menu-icon">
+          <t-icon name="{{item.icon}}" size="40rpx" color="{{item.color || '#0052D9'}}" />
+        </view>
+        <view class="item-content">
+          <text class="menu-name">{{item.name}}</text>
+          <text wx:if="{{item.desc}}" class="menu-desc">{{item.desc}}</text>
+        </view>
+      </view>
+      
+      <view class="item-right">
+        <!-- 新功能标识 -->
+        <view wx:if="{{item.isNew}}" class="new-badge">
+          <t-tag theme="danger" size="small">新</t-tag>
+        </view>
+        
+        <!-- 权限标识 -->
+        <view wx:if="{{item.vip}}" class="vip-badge">
+          <t-icon name="crown" size="24rpx" color="#FFD700" />
+        </view>
+        
+        <t-icon name="chevron-right" size="32rpx" color="#ccc" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签菜单 -->
+  <view wx:if="{{type === 'tab'}}" class="menu-tabs">
+    <scroll-view scroll-x="true" class="tabs-scroll">
+      <view class="tabs-container">
+        <view 
+          wx:for="{{menus}}" 
+          wx:key="id"
+          class="menu-item tab-item"
+          data-menu="{{item}}"
+          bindtap="onMenuTap"
+        >
+          <view class="menu-icon">
+            <t-icon name="{{item.icon}}" size="40rpx" color="{{item.color || '#0052D9'}}" />
+          </view>
+          <text class="menu-name">{{item.name}}</text>
+          
+          <!-- 新功能标识 -->
+          <view wx:if="{{item.isNew}}" class="new-badge">
+            <view class="new-dot"></view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{menus.length === 0}}" class="empty-state">
+    <t-icon name="inbox" size="80rpx" color="#ccc" />
+    <text class="empty-text">暂无可用功能</text>
+  </view>
+</view>

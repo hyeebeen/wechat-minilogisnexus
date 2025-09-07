@@ -1,0 +1,28 @@
+<view wx:if="{{isSuperAdmin}}" class="super-admin-panel {{isExpanded ? 'expanded' : 'collapsed'}}">
+  <!-- 收缩状态的触发按钮 -->
+  <view wx:if="{{!isExpanded}}" class="panel-trigger" bindtap="togglePanel">
+    <text class="trigger-icon">🔧</text>
+  </view>
+  
+  <!-- 展开状态的完整面板 -->
+  <view wx:if="{{isExpanded}}" class="panel-content">
+    <view class="panel-header">
+      <text class="panel-title">🔧 内测模式</text>
+      <text class="collapse-btn" bindtap="togglePanel">✕</text>
+    </view>
+    
+    <view class="role-info">
+      <text class="role-label">当前角色:</text>
+      <text class="role-name">{{currentRoleName}}</text>
+    </view>
+    
+    <view class="panel-actions">
+      <button class="action-btn switch-btn" bindtap="switchRole">
+        🔄 切换角色
+      </button>
+      <button class="action-btn exit-btn" bindtap="disableSuperAdmin">
+        🚪 退出内测
+      </button>
+    </view>
+  </view>
+</view>

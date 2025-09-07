@@ -1,0 +1,74 @@
+<!-- pages/vehicleManagement/index.wxml -->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">车辆管理</text>
+    <t-button theme="primary" size="small" icon="add" bindtap="addVehicle">添加车辆</t-button>
+  </view>
+  
+  <!-- 搜索和筛选 -->
+  <view class="search-filter">
+    <t-search
+      value="{{searchValue}}"
+      placeholder="搜索车牌号/车型/司机"
+      center
+      bind:change="onSearch"
+      bind:clear="onClear"
+    />
+    
+    <t-dropdown-menu>
+      <t-dropdown-item
+        options="{{statusOptions}}"
+        value="{{filterStatus}}"
+        bindchange="onFilterChange"
+      />
+    </t-dropdown-menu>
+  </view>
+  
+  <!-- 车辆列表 -->
+  <view class="vehicle-list">
+    <view class="vehicle-card" wx:for="{{filteredVehicles || vehicles}}" wx:key="id">
+      <view class="vehicle-header" bindtap="viewVehicleDetail" data-id="{{item.id}}">
+        <view class="plate-number">{{item.plateNumber}}</view>
+        <view class="status {{item.status === '正常' ? 'status-normal' : (item.status === '维修中' ? 'status-maintenance' : 'status-scrapped')}}">
+          {{item.status}}
+        </view>
+      </view>
+      
+      <view class="vehicle-info">
+        <view class="info-item">
+          <text class="label">车型：</text>
+          <text class="value">{{item.model}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">司机：</text>
+          <text class="value">{{item.driver}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">里程：</text>
+          <text class="value">{{item.mileage}} km</text>
+        </view>
+        <view class="info-item">
+          <text class="label">上次保养：</text>
+          <text class="value">{{item.lastMaintenance}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">下次保养：</text>
+          <text class="value">{{item.nextMaintenance}}</text>
+        </view>
+      </view>
+      
+      <view class="vehicle-actions">
+        <t-button theme="primary" size="small" icon="tools" bindtap="scheduleMaintenance" data-id="{{item.id}}">安排维修</t-button>
+        <t-button theme="default" size="small" icon="edit" bindtap="editVehicle" data-id="{{item.id}}">编辑</t-button>
+        <t-button theme="danger" size="small" icon="delete" bindtap="deleteVehicle" data-id="{{item.id}}">删除</t-button>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <t-empty wx:if="{{(filteredVehicles && filteredVehicles.length === 0) || vehicles.length === 0}}" description="暂无车辆数据" />
+  </view>
+  
+  <!-- 底部占位 -->
+  <view style="height: 40rpx;"></view>
+</view>

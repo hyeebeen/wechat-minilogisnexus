@@ -1,0 +1,187 @@
+<!-- pages/orderCenter/index.wxml -->
+<view class="order-center-container">
+  <!-- 顶部统计卡片 -->
+  <view class="stats-header">
+    <view class="stats-card glass-card">
+      <view class="stats-content">
+        <view class="stats-item">
+          <text class="stats-value">{{orderStats.totalOrders}}</text>
+          <text class="stats-label">总订单</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-value">¥{{orderStats.totalRevenue}}</text>
+          <text class="stats-label">总收入</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-value">¥{{orderStats.avgOrderValue}}</text>
+          <text class="stats-label">平均单价</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-section" wx:if="{{showSearchBar}}">
+    <view class="search-bar glass-card">
+      <t-search
+        placeholder="搜索订单号、客户姓名、地点"
+        value="{{searchKeyword}}"
+        bind:change="onSearchInput"
+        bind:clear="onSearchInput"
+      />
+    </view>
+  </view>
+
+  <!-- 状态标签栏 -->
+  <view class="status-tabs">
+    <scroll-view scroll-x="true" class="tabs-scroll">
+      <view class="tabs-container">
+        <view 
+          wx:for="{{statusTabs}}" 
+          wx:key="id"
+          class="tab-item {{activeStatus === item.id ? 'active' : ''}}"
+          bindtap="onStatusChange"
+          data-status="{{item.id}}">
+          <text class="tab-label">{{item.name}}</text>
+          <view wx:if="{{item.count > 0}}" class="tab-badge">{{item.count}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 快捷操作栏 -->
+  <view class="quick-actions-bar">
+    <view class="action-group">
+      <view class="action-btn glass-card" bindtap="toggleSearchBar">
+        <t-icon name="search" size="20" />
+        <text>搜索</text>
+      </view>
+      <view class="action-btn glass-card" bindtap="openFilter">
+        <t-icon name="filter" size="20" />
+        <text>筛选</text>
+        <t-badge wx:if="{{filterCount > 0}}" count="{{filterCount}}" class="filter-badge" />
+      </view>
+    </view>
+    <view class="refresh-btn glass-card" bindtap="refreshOrderData">
+      <t-icon name="refresh" size="20" class="{{refreshing ? 'rotating' : ''}}" />
+      <text>刷新</text>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view wx:if="{{loading}}" class="loading-container">
+      <t-loading theme="circular" size="40rpx" text="加载中..." />
+    </view>
+    
+    <view wx:elif="{{filteredOrders.length === 0}}" class="empty-container">
+      <t-empty icon="order" description="暂无{{currentStatusName}}订单">
+        <t-button slot="action" theme="primary" size="small" bindtap="refreshOrderData">
+          刷新数据
+        </t-button>
+      </t-empty>
+    </view>
+    
+    <view wx:else class="order-items">
+      <!-- 按日期分组的订单 -->
+      <view wx:for="{{groupedOrders}}" wx:key="date" class="date-group">
+        <view class="date-header">
+          <text class="date-text">{{item.date}}</text>
+          <view class="date-stats">
+            <text class="date-count">{{item.count}}单</text>
+            <text class="date-amount">¥{{item.totalAmount}}</text>
+          </view>
+        </view>
+        
+        <view class="order-cards">
+          <order-card
+            wx:for="{{item.orders}}" 
+            wx:key="id" 
+            wx:for-item="order"
+            order="{{order}}"
+            show-actions="{{true}}"
+            mode="default"
+            clickable="{{true}}"
+            bind:cardtap="viewOrderDetail"
+            bind:accept="acceptOrder"
+            bind:cancel="cancelOrder"
+            bind:startservice="startService"
+            bind:complete="completeOrder"
+            bind:contact="contactCustomer"
+            bind:detail="viewOrderDetail"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选弹窗 -->
+  <t-popup visible="{{showFilterPopup}}" placement="bottom" bind:visible-change="onFilterPopupChange">
+    <view class="filter-popup">
+      <view class="filter-header">
+        <text class="filter-title">筛选条件</text>
+        <t-button theme="primary" variant="text" size="small" bindtap="resetFilter">重置</t-button>
+      </view>
+      
+      <view class="filter-content">
+        <!-- 日期范围 -->
+        <view class="filter-section">
+          <text class="filter-section-title">日期范围</text>
+          <t-date-time-picker
+            mode="range"
+            value="{{filterOptions.dateRange}}"
+            bind:change="onDateRangeChange"
+          />
+        </view>
+        
+        <!-- 金额范围 -->
+        <view class="filter-section">
+          <text class="filter-section-title">订单金额</text>
+          <view class="amount-range">
+            <t-input
+              placeholder="最小金额"
+              type="number"
+              value="{{filterOptions.minAmount}}"
+              bind:change="onMinAmountChange"
+            />
+            <text class="range-separator">-</text>
+            <t-input
+              placeholder="最大金额"
+              type="number"
+              value="{{filterOptions.maxAmount}}"
+              bind:change="onMaxAmountChange"
+            />
+          </view>
+        </view>
+        
+        <!-- 订单类型 -->
+        <view class="filter-section">
+          <text class="filter-section-title">订单类型</text>
+          <t-checkbox-group value="{{filterOptions.orderTypes}}" bind:change="onOrderTypesChange">
+            <t-checkbox label="即时订单" value="immediate" />
+            <t-checkbox label="预约订单" value="appointment" />
+            <t-checkbox label="包车订单" value="charter" />
+            <t-checkbox label="接送订单" value="transfer" />
+          </t-checkbox-group>
+        </view>
+        
+        <!-- 客户类型 -->
+        <view class="filter-section">
+          <text class="filter-section-title">客户类型</text>
+          <t-checkbox-group value="{{filterOptions.customerTypes}}" bind:change="onCustomerTypesChange">
+            <t-checkbox label="个人客户" value="personal" />
+            <t-checkbox label="企业客户" value="enterprise" />
+            <t-checkbox label="VIP客户" value="vip" />
+          </t-checkbox-group>
+        </view>
+      </view>
+      
+      <view class="filter-footer">
+        <t-button theme="default" size="large" bindtap="cancelFilter">取消</t-button>
+        <t-button theme="primary" size="large" bindtap="applyFilter">应用</t-button>
+      </view>
+    </view>
+  </t-popup>
+</view>

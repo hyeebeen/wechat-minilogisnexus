@@ -1,0 +1,284 @@
+.auth-container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 120rpx;
+}
+
+/* 进度指示器 */
+.progress-section {
+  background: #fff;
+  padding: 40rpx;
+  margin-bottom: 32rpx;
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.role-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.role-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.progress-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.step-circle {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #e5e5e5;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.step-item.active .step-circle {
+  background: #0052D9;
+  color: #fff;
+}
+
+.step-item.completed .step-circle {
+  background: #00A870;
+  color: #fff;
+}
+
+.step-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.step-item.active .step-text {
+  color: #0052D9;
+  font-weight: 600;
+}
+
+.step-line {
+  width: 80rpx;
+  height: 4rpx;
+  background: #e5e5e5;
+  margin: 0 20rpx;
+  transition: all 0.3s ease;
+}
+
+.step-line.completed {
+  background: #00A870;
+}
+
+/* 表单区域 */
+.form-section,
+.upload-section {
+  background: #fff;
+  margin: 0 32rpx 32rpx;
+  border-radius: 16rpx;
+  padding: 40rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.required {
+  color: #E34D59;
+  margin-left: 4rpx;
+}
+
+/* 上传区域 */
+.upload-content {
+  display: flex;
+  flex-direction: column;
+  gap: 40rpx;
+}
+
+.upload-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.upload-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.upload-area {
+  position: relative;
+}
+
+.upload-placeholder {
+  width: 100%;
+  height: 200rpx;
+  border: 2rpx dashed #ccc;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  background: #fafafa;
+}
+
+.upload-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.uploaded-image {
+  position: relative;
+  width: 100%;
+  height: 200rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.uploaded-image image {
+  width: 100%;
+  height: 100%;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 48rpx;
+  height: 48rpx;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 结果区域 */
+.result-section {
+  background: #fff;
+  margin: 0 32rpx;
+  border-radius: 16rpx;
+  padding: 80rpx 40rpx;
+}
+
+.result-content {
+  text-align: center;
+}
+
+.result-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin: 32rpx 0 16rpx;
+}
+
+.result-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 60rpx;
+}
+
+.result-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  align-items: center;
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 底部按钮 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 32rpx 40rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 24rpx;
+}
+
+.back-btn {
+  flex: 1;
+}
+
+.next-btn {
+  flex: 2;
+}
+
+.complete-btn {
+  width: 100%;
+}
+
+/* 响应式适配 */
+@media screen and (max-width: 375px) {
+  .progress-section {
+    padding: 32rpx 24rpx;
+  }
+  
+  .form-section,
+  .upload-section {
+    margin: 0 24rpx 24rpx;
+    padding: 32rpx 24rpx;
+  }
+  
+  .result-section {
+    margin: 0 24rpx;
+    padding: 60rpx 32rpx;
+  }
+}

@@ -1,0 +1,215 @@
+<!-- pages/costManagement/index.wxml -->
+<view class="cost-management-container">
+  <!-- 顶部统计卡片 -->
+  <view class="stats-header">
+    <view class="stats-card glass-card">
+      <view class="stats-content">
+        <view class="stats-item">
+          <text class="stats-value">¥{{monthlyStats.totalCost}}</text>
+          <text class="stats-label">本月总成本</text>
+          <view class="stats-trend {{monthlyStats.costTrend > 0 ? 'positive' : 'negative'}}">
+            <t-icon name="{{monthlyStats.costTrend > 0 ? 'chevron-up' : 'chevron-down'}}" size="12" />
+            <text>{{monthlyStats.costTrend > 0 ? '+' : ''}}{{monthlyStats.costTrend}}%</text>
+          </view>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-value">¥{{monthlyStats.avgPerKm}}</text>
+          <text class="stats-label">平均每公里</text>
+          <view class="stats-trend {{monthlyStats.kmTrend > 0 ? 'negative' : 'positive'}}">
+            <t-icon name="{{monthlyStats.kmTrend > 0 ? 'chevron-up' : 'chevron-down'}}" size="12" />
+            <text>{{monthlyStats.kmTrend > 0 ? '+' : ''}}{{monthlyStats.kmTrend}}%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 费用分类标签栏 -->
+  <view class="category-tabs">
+    <scroll-view scroll-x="true" class="tabs-scroll">
+      <view class="tabs-container">
+        <view 
+          wx:for="{{costCategories}}" 
+          wx:key="id"
+          class="tab-item {{activeCategory === item.id ? 'active' : ''}}"
+          bindtap="onCategoryChange"
+          data-category="{{item.id}}">
+          <view class="tab-icon {{item.iconClass}}">
+            <t-icon name="{{item.icon}}" size="20" />
+          </view>
+          <text class="tab-label">{{item.name}}</text>
+          <view wx:if="{{item.count > 0}}" class="tab-badge">{{item.count}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 快捷操作栏 -->
+  <view class="quick-actions-bar">
+    <view class="action-group">
+      <view class="action-btn glass-card" bindtap="openCameraRecord">
+        <t-icon name="camera" size="20" />
+        <text>拍照记账</text>
+      </view>
+      <view class="action-btn glass-card" bindtap="openManualRecord">
+        <t-icon name="edit" size="20" />
+        <text>手动记录</text>
+      </view>
+      <view class="action-btn glass-card" bindtap="openImportRecord">
+        <t-icon name="upload" size="20" />
+        <text>导入记录</text>
+      </view>
+    </view>
+    <view class="filter-btn glass-card" bindtap="openFilter">
+      <t-icon name="filter" size="20" />
+      <text>筛选</text>
+      <t-badge wx:if="{{filterCount > 0}}" count="{{filterCount}}" class="filter-badge" />
+    </view>
+  </view>
+
+  <!-- 费用记录列表 -->
+  <view class="expense-list">
+    <view wx:if="{{loading}}" class="loading-container">
+      <t-loading theme="circular" size="40rpx" text="加载中..." />
+    </view>
+    
+    <view wx:elif="{{filteredExpenses.length === 0}}" class="empty-container">
+      <t-empty icon="money-circle" description="暂无{{currentCategoryName}}记录">
+        <t-button slot="action" theme="primary" size="small" bindtap="openCameraRecord">
+          添加记录
+        </t-button>
+      </t-empty>
+    </view>
+    
+    <view wx:else class="expense-items">
+      <!-- 按日期分组的费用记录 -->
+      <view wx:for="{{groupedExpenses}}" wx:key="date" class="date-group">
+        <view class="date-header">
+          <text class="date-text">{{item.date}}</text>
+          <text class="date-total">¥{{item.total}}</text>
+        </view>
+        
+        <view class="expense-cards">
+          <view 
+            wx:for="{{item.expenses}}" 
+            wx:key="id" 
+            wx:for-item="expense"
+            class="expense-card glass-card"
+            bindtap="viewExpenseDetail"
+            data-id="{{expense.id}}">
+            
+            <view class="expense-header">
+              <view class="expense-category">
+                <view class="category-icon {{expense.categoryClass}}">
+                  <t-icon name="{{expense.categoryIcon}}" size="16" />
+                </view>
+                <text class="category-name">{{expense.categoryName}}</text>
+              </view>
+              <text class="expense-amount">¥{{expense.amount}}</text>
+            </view>
+            
+            <view class="expense-content">
+              <text class="expense-description">{{expense.description}}</text>
+              <view class="expense-meta">
+                <text class="expense-time">{{expense.time}}</text>
+                <view wx:if="{{expense.isOCR}}" class="ocr-tag">
+                  <t-icon name="scan" size="12" />
+                  <text>OCR识别</text>
+                </view>
+                <view wx:if="{{expense.hasImage}}" class="image-tag">
+                  <t-icon name="image" size="12" />
+                </view>
+              </view>
+            </view>
+            
+            <!-- 滑动操作 -->
+            <view class="expense-actions">
+              <view class="action-edit" bindtap="editExpense" data-id="{{expense.id}}">
+                <t-icon name="edit" size="16" />
+              </view>
+              <view class="action-delete" bindtap="deleteExpense" data-id="{{expense.id}}">
+                <t-icon name="delete" size="16" />
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部统计栏 -->
+  <view class="bottom-stats glass-card">
+    <view class="stat-item">
+      <text class="stat-label">本月记录</text>
+      <text class="stat-value">{{monthlyStats.recordCount}}笔</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-label">平均单笔</text>
+      <text class="stat-value">¥{{monthlyStats.avgAmount}}</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-label">最高单笔</text>
+      <text class="stat-value">¥{{monthlyStats.maxAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 筛选弹窗 -->
+  <t-popup visible="{{showFilterPopup}}" placement="bottom" bind:visible-change="onFilterPopupChange">
+    <view class="filter-popup">
+      <view class="filter-header">
+        <text class="filter-title">筛选条件</text>
+        <t-button theme="primary" variant="text" size="small" bindtap="resetFilter">重置</t-button>
+      </view>
+      
+      <view class="filter-content">
+        <!-- 日期范围 -->
+        <view class="filter-section">
+          <text class="filter-section-title">日期范围</text>
+          <t-date-time-picker
+            mode="range"
+            value="{{filterOptions.dateRange}}"
+            bind:change="onDateRangeChange"
+          />
+        </view>
+        
+        <!-- 金额范围 -->
+        <view class="filter-section">
+          <text class="filter-section-title">金额范围</text>
+          <view class="amount-range">
+            <t-input
+              placeholder="最小金额"
+              type="number"
+              value="{{filterOptions.minAmount}}"
+              bind:change="onMinAmountChange"
+            />
+            <text class="range-separator">-</text>
+            <t-input
+              placeholder="最大金额"
+              type="number"
+              value="{{filterOptions.maxAmount}}"
+              bind:change="onMaxAmountChange"
+            />
+          </view>
+        </view>
+        
+        <!-- 记录类型 -->
+        <view class="filter-section">
+          <text class="filter-section-title">记录类型</text>
+          <t-checkbox-group value="{{filterOptions.recordTypes}}" bind:change="onRecordTypesChange">
+            <t-checkbox label="OCR识别" value="ocr" />
+            <t-checkbox label="手动录入" value="manual" />
+            <t-checkbox label="导入记录" value="import" />
+          </t-checkbox-group>
+        </view>
+      </view>
+      
+      <view class="filter-footer">
+        <t-button theme="default" size="large" bindtap="cancelFilter">取消</t-button>
+        <t-button theme="primary" size="large" bindtap="applyFilter">应用</t-button>
+      </view>
+    </view>
+  </t-popup>
+</view>

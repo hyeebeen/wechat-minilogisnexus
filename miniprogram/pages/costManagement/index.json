@@ -1,0 +1,20 @@
+{
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-badge": "tdesign-miniprogram/badge/badge",
+    "t-loading": "tdesign-miniprogram/loading/loading",
+    "t-empty": "tdesign-miniprogram/empty/empty",
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-popup": "tdesign-miniprogram/popup/popup",
+    "t-date-time-picker": "tdesign-miniprogram/date-time-picker/date-time-picker",
+    "t-input": "tdesign-miniprogram/input/input",
+    "t-checkbox": "tdesign-miniprogram/checkbox/checkbox",
+    "t-checkbox-group": "tdesign-miniprogram/checkbox-group/checkbox-group"
+  },
+  "navigationBarTitleText": "智能成本管理",
+  "navigationBarBackgroundColor": "#f5f3ff",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f5f3ff",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50
+}

@@ -1,0 +1,202 @@
+<!-- pages/shipper/index.wxml - 货主专属页面 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-title">货主工作台</view>
+    <view class="header-subtitle">管理您的货源和运输订单</view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="statistics-section">
+    <view class="stats-grid">
+      <view class="stat-card">
+        <view class="stat-number">{{statistics.totalCargo}}</view>
+        <view class="stat-label">总货源</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-number">{{statistics.pendingCargo}}</view>
+        <view class="stat-label">待发货</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-number">{{statistics.inTransit}}</view>
+        <view class="stat-label">运输中</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-number">{{statistics.completed}}</view>
+        <view class="stat-label">已完成</view>
+    </view>
+  </view>
+</view>
+
+<!-- 超级管理员面板 -->
+<super-admin-panel></super-admin-panel>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="section-title">快捷操作</view>
+    <view class="actions-grid">
+      <view class="action-item" bindtap="publishCargo">
+        <view class="action-icon" style="color: #0052D9;">
+          <t-icon name="add-circle" size="48rpx" />
+        </view>
+        <text class="action-text">发布货源</text>
+      </view>
+      <view class="action-item" bindtap="viewQuotes">
+        <view class="action-icon" style="color: #00A870;">
+          <t-icon name="money" size="48rpx" />
+        </view>
+        <text class="action-text">查看报价</text>
+      </view>
+      <view class="action-item" bindtap="trackOrder">
+        <view class="action-icon" style="color: #E37318;">
+          <t-icon name="location" size="48rpx" />
+        </view>
+        <text class="action-text">订单跟踪</text>
+      </view>
+      <view class="action-item" bindtap="rateDriver">
+        <view class="action-icon" style="color: #8B5CF6;">
+          <t-icon name="star" size="48rpx" />
+        </view>
+        <text class="action-text">评价司机</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的货源 -->
+  <view class="cargo-section">
+    <view class="section-header">
+      <view class="section-title">我的货源</view>
+      <view class="section-more" bindtap="publishCargo">
+        <text>发布货源</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="cargo-list">
+      <view 
+        wx:for="{{cargoList}}" 
+        wx:key="id"
+        class="cargo-card"
+        data-id="{{item.id}}"
+        bindtap="viewCargoDetail"
+      >
+        <view class="cargo-header">
+          <view class="cargo-title">{{item.title}}</view>
+          <view class="cargo-status {{item.status}}">
+            <text wx:if="{{item.status === 'pending'}}">待发货</text>
+            <text wx:elif="{{item.status === 'in_transit'}}">运输中</text>
+            <text wx:else>已完成</text>
+          </view>
+        </view>
+        <view class="cargo-route">
+          <text class="origin">{{item.origin}}</text>
+          <t-icon name="arrow-right" size="24rpx" color="#666" />
+          <text class="destination">{{item.destination}}</text>
+        </view>
+        <view class="cargo-details">
+          <view class="detail-item">
+            <text class="label">货物类型：</text>
+            <text class="value">{{item.cargoType}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="label">重量：</text>
+            <text class="value">{{item.weight}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="label">运费：</text>
+            <text class="value price">{{item.price}}</text>
+          </view>
+        </view>
+        <view class="cargo-footer">
+          <text class="publish-time">发布时间：{{item.publishTime}}</text>
+          <text class="deadline">截止时间：{{item.deadline}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 运输订单 -->
+  <view class="order-section">
+    <view class="section-header">
+      <view class="section-title">运输订单</view>
+      <view class="section-more">
+        <text>查看全部</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="order-list">
+      <view 
+        wx:for="{{orderList}}" 
+        wx:key="id"
+        class="order-card"
+        data-id="{{item.id}}"
+        bindtap="viewOrderDetail"
+      >
+        <view class="order-header">
+          <view class="order-no">订单号：{{item.orderNo}}</view>
+          <view class="order-status {{item.status}}">运输中</view>
+        </view>
+        <view class="order-cargo">{{item.cargoTitle}}</view>
+        <view class="order-carrier">
+          <view class="carrier-info">
+            <text class="carrier-name">{{item.carrierName}}</text>
+            <text class="driver-name">{{item.driverName}}</text>
+          </view>
+          <view 
+            class="call-driver"
+            data-phone="{{item.driverPhone}}"
+            bindtap="callDriver"
+            catchtap="callDriver"
+          >
+            <t-icon name="call" size="32rpx" color="#0052D9" />
+          </view>
+        </view>
+        <view class="order-time">
+          <text>开始时间：{{item.startTime}}</text>
+          <text>预计到达：{{item.estimatedArrival}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 合作承运商 -->
+  <view class="carrier-section">
+    <view class="section-header">
+      <view class="section-title">合作承运商</view>
+      <view class="section-more">
+        <text>查看全部</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="carrier-list">
+      <view 
+        wx:for="{{carrierList}}" 
+        wx:key="id"
+        class="carrier-card"
+        data-id="{{item.id}}"
+        bindtap="viewCarrierDetail"
+      >
+        <view class="carrier-header">
+          <view class="carrier-name">{{item.name}}</view>
+          <view class="carrier-rating">
+            <t-icon name="star-filled" size="24rpx" color="#FFB800" />
+            <text>{{item.rating}}</text>
+          </view>
+        </view>
+        <view class="carrier-stats">
+          <view class="stat-item">
+            <text class="stat-value">{{item.completedOrders}}</text>
+            <text class="stat-label">完成订单</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-value">{{item.vehicles}}</text>
+            <text class="stat-label">车辆数量</text>
+          </view>
+        </view>
+        <view class="carrier-contact">
+          <text>联系人：{{item.contact}}</text>
+          <text>电话：{{item.phone}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

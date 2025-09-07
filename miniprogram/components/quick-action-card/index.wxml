@@ -1,0 +1,31 @@
+<!-- components/quick-action-card/index.wxml -->
+<view class="quick-action-card glass-card {{disabled ? 'disabled' : ''}}" bindtap="onCardTap">
+  <view class="card-content">
+    <!-- 图标容器 -->
+    <view class="action-icon {{iconClass}}">
+      <t-icon name="{{iconName}}" size="28" />
+      
+      <!-- 加载状态 -->
+      <view wx:if="{{loading}}" class="loading-overlay">
+        <view class="loading-spinner"></view>
+      </view>
+      
+      <!-- 徽章提示 -->
+      <t-badge wx:if="{{badgeCount > 0}}" count="{{badgeCount}}" class="action-badge" />
+    </view>
+    
+    <!-- 文本内容 -->
+    <view class="action-content">
+      <text class="action-label">{{label}}</text>
+      <text class="action-desc">{{description}}</text>
+    </view>
+    
+    <!-- 状态指示器 -->
+    <view wx:if="{{showStatus}}" class="status-indicator {{statusType}}">
+      <t-icon name="{{statusIcon}}" size="16" />
+    </view>
+  </view>
+  
+  <!-- 点击波纹效果 -->
+  <view wx:if="{{rippleShow}}" class="ripple-effect" style="left: {{rippleX}}px; top: {{rippleY}}px;"></view>
+</view>

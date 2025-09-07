@@ -1,0 +1,50 @@
+/* pages/etcService/index.wxss */
+.etc-service-container {
+  padding-bottom: 40rpx;
+}
+
+.filter-section {
+  margin-bottom: 20rpx;
+}
+
+.action-bar {
+  padding: 20rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.etc-list, .transaction-list {
+  padding: 0 20rpx;
+}
+
+.status-icon {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.status-normal {
+  background-color: #07c160;
+}
+
+.status-warning {
+  background-color: #ff9500;
+}
+
+.status-error {
+  background-color: #fa5151;
+}
+
+.cell-footer {
+  display: flex;
+  gap: 16rpx;
+}
+
+.amount-positive {
+  color: #07c160;
+}
+
+.amount-negative {
+  color: #fa5151;
+}

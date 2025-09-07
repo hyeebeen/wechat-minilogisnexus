@@ -1,0 +1,41 @@
+<!-- pages/expenseApproval/index.wxml -->
+<view class="expense-approval-container">
+  <t-navbar title="报销审核" left-arrow />
+  
+  <view class="filter-section">
+    <t-tabs value="{{activeTab}}" bind:change="onTabChange">
+      <t-tab-panel label="待审批" value="0" />
+      <t-tab-panel label="已通过" value="1" />
+      <t-tab-panel label="已拒绝" value="2" />
+      <t-tab-panel label="全部" value="3" />
+    </t-tabs>
+  </view>
+  
+  <view class="expense-list">
+    <block wx:for="{{expenseList}}" wx:key="id">
+      <t-cell
+        wx:if="{{activeTab === 3 || (activeTab === 0 && item.status === 'pending') || (activeTab === 1 && item.status === 'approved') || (activeTab === 2 && item.status === 'rejected')}}"
+        title="{{item.name}} - {{item.department}}"
+        description="{{item.type}} | {{item.date}} | 附件({{item.attachments}})"
+        note="¥{{item.amount}}"
+        hover
+        arrow
+        bind:tap="viewExpenseDetail"
+        data-id="{{item.id}}"
+      >
+        <view slot="footer" class="cell-footer">
+          <block wx:if="{{item.status === 'pending'}}">
+            <t-button size="small" theme="primary" bind:tap="approveExpense" data-id="{{item.id}}">通过</t-button>
+            <t-button size="small" theme="danger" variant="outline" bind:tap="rejectExpense" data-id="{{item.id}}">拒绝</t-button>
+          </block>
+          <block wx:elif="{{item.status === 'approved'}}">
+            <t-tag theme="success">已通过</t-tag>
+          </block>
+          <block wx:elif="{{item.status === 'rejected'}}">
+            <t-tag theme="danger">已拒绝</t-tag>
+          </block>
+        </view>
+      </t-cell>
+    </block>
+  </view>
+</view>

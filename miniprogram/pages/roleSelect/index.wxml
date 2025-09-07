@@ -1,0 +1,130 @@
+<view class="role-select-container">
+  <!-- 页面标题 -->
+  <view class="header-section">
+    <view class="title">选择您的身份</view>
+    <view class="subtitle">请选择最符合您业务需求的角色</view>
+  </view>
+
+  <!-- 角色卡片网格 -->
+  <view class="roles-grid">
+    <view 
+      wx:for="{{roles}}" 
+      wx:key="id"
+      class="role-card {{selectedRole === item.id ? 'selected' : ''}}"
+      data-role="{{item.id}}"
+      bindtap="selectRole"
+    >
+      <view class="role-icon" style="color: {{item.color}}">
+        <t-icon name="{{item.icon}}" size="80rpx" />
+      </view>
+      <view class="role-name">{{item.name}}</view>
+      <view class="role-desc">{{item.description}}</view>
+      
+      <!-- 选中状态指示器 -->
+      <view wx:if="{{selectedRole === item.id}}" class="selected-indicator">
+        <t-icon name="check-circle-filled" size="48rpx" color="#0052D9" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 角色详细说明 -->
+  <view wx:if="{{selectedRole}}" class="role-detail">
+    <view class="detail-title">角色权限说明</view>
+    <view class="detail-content">
+      <view wx:if="{{selectedRole === 'shipper'}}" class="permission-list">
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>发布货源信息</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>管理运输订单</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>查看物流轨迹</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>支付结算管理</text>
+        </view>
+      </view>
+      
+      <view wx:if="{{selectedRole === 'carrier'}}" class="permission-list">
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>承接运输业务</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>车队管理</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>司机调度</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>运营数据分析</text>
+        </view>
+      </view>
+      
+      <view wx:if="{{selectedRole === 'driver'}}" class="permission-list">
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>接单运输</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>收益管理</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>车辆管理</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>成本统计</text>
+        </view>
+      </view>
+      
+      <view wx:if="{{selectedRole === 'admin'}}" class="permission-list">
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>平台管理</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>用户审核</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>数据监控</text>
+        </view>
+        <view class="permission-item">
+          <t-icon name="check" size="32rpx" color="#00A870" />
+          <text>系统配置</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-actions">
+    <view class="back-btn">
+      <t-button variant="outline" size="large" bind:tap="goBack">
+        返回
+      </t-button>
+    </view>
+    <view class="confirm-btn">
+      <t-button 
+        theme="primary" 
+        size="large" 
+        disabled="{{!selectedRole}}"
+        bind:tap="confirmRole"
+      >
+        确认选择
+      </t-button>
+    </view>
+  </view>
+</view>

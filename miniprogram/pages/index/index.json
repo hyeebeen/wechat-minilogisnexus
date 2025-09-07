@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "智能物流管理平台",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-button": "tdesign-miniprogram/button/button"
+  }
+}

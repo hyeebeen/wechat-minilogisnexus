@@ -1,0 +1,232 @@
+<!-- pages/carrier/index.wxml - 承运商专属页面 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-title">承运商工作台</view>
+    <view class="header-subtitle">管理您的运输订单和车队</view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="statistics-section">
+    <view class="stats-grid">
+      <view class="stat-card">
+        <view class="stat-number">{{statistics.totalOrders}}</view>
+        <view class="stat-label">总订单</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-number">{{statistics.activeOrders}}</view>
+        <view class="stat-label">进行中</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-number">{{statistics.totalVehicles}}</view>
+        <view class="stat-label">车辆数</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-number">{{statistics.activeDrivers}}</view>
+        <view class="stat-label">活跃司机</view>
+    </view>
+  </view>
+</view>
+
+<!-- 超级管理员面板 -->
+<super-admin-panel></super-admin-panel>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="section-title">快捷操作</view>
+    <view class="actions-grid">
+      <view class="action-item" bindtap="manageOrders">
+        <view class="action-icon" style="color: #0052D9;">
+          <t-icon name="order" size="48rpx" />
+        </view>
+        <text class="action-text">接单管理</text>
+      </view>
+      <view class="action-item" bindtap="dispatchVehicle">
+        <view class="action-icon" style="color: #00A870;">
+          <t-icon name="vehicle" size="48rpx" />
+        </view>
+        <text class="action-text">车辆调度</text>
+      </view>
+      <view class="action-item" bindtap="manageDrivers">
+        <view class="action-icon" style="color: #E37318;">
+          <t-icon name="user" size="48rpx" />
+        </view>
+        <text class="action-text">司机管理</text>
+      </view>
+      <view class="action-item" bindtap="settlement">
+        <view class="action-icon" style="color: #8B5CF6;">
+          <t-icon name="money" size="48rpx" />
+        </view>
+        <text class="action-text">财务结算</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 运输订单 -->
+  <view class="order-section">
+    <view class="section-header">
+      <view class="section-title">运输订单</view>
+      <view class="section-more" bindtap="manageOrders">
+        <text>查看全部</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="order-list">
+      <view 
+        wx:for="{{orderList}}" 
+        wx:key="id"
+        class="order-card"
+        data-id="{{item.id}}"
+        bindtap="viewOrderDetail"
+      >
+        <view class="order-header">
+          <view class="order-no">{{item.orderNo}}</view>
+          <view class="order-status {{item.status}}">
+            <text wx:if="{{item.status === 'assigned'}}">已分配</text>
+            <text wx:elif="{{item.status === 'in_transit'}}">运输中</text>
+            <text wx:else>已完成</text>
+          </view>
+        </view>
+        <view class="order-shipper">货主：{{item.shipperName}}</view>
+        <view class="order-cargo">{{item.cargoTitle}}</view>
+        <view class="order-route">
+          <text class="origin">{{item.origin}}</text>
+          <t-icon name="arrow-right" size="24rpx" color="#666" />
+          <text class="destination">{{item.destination}}</text>
+        </view>
+        <view class="order-details">
+          <view class="detail-row">
+            <text class="label">货物类型：</text>
+            <text class="value">{{item.cargoType}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">重量：</text>
+            <text class="value">{{item.weight}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">运费：</text>
+            <text class="value price">{{item.price}}</text>
+          </view>
+        </view>
+        <view class="order-assignment" wx:if="{{item.driverName}}">
+          <view class="assignment-info">
+            <text class="driver">司机：{{item.driverName}}</text>
+            <text class="vehicle">车牌：{{item.vehiclePlate}}</text>
+          </view>
+          <view 
+            class="call-driver"
+            data-phone="13800138001"
+            bindtap="callDriver"
+            catchtap="callDriver"
+          >
+            <t-icon name="call" size="32rpx" color="#0052D9" />
+          </view>
+        </view>
+        <view class="order-footer">
+          <text class="start-time">开始时间：{{item.startTime}}</text>
+          <text class="estimated-arrival">预计到达：{{item.estimatedArrival}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 车队管理 -->
+  <view class="vehicle-section">
+    <view class="section-header">
+      <view class="section-title">车队管理</view>
+      <view class="section-more" bindtap="dispatchVehicle">
+        <text>车辆调度</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="vehicle-list">
+      <view 
+        wx:for="{{vehicleList}}" 
+        wx:key="id"
+        class="vehicle-card"
+        data-id="{{item.id}}"
+        bindtap="viewVehicleDetail"
+      >
+        <view class="vehicle-header">
+          <view class="vehicle-plate">{{item.plateNumber}}</view>
+          <view class="vehicle-status {{item.status}}">
+            <text wx:if="{{item.status === 'available'}}">空闲</text>
+            <text wx:elif="{{item.status === 'busy'}}">忙碌</text>
+            <text wx:else>离线</text>
+          </view>
+        </view>
+        <view class="vehicle-driver">司机：{{item.driverName}}</view>
+        <view class="vehicle-info">
+          <view class="info-item">
+            <text class="label">车型：</text>
+            <text class="value">{{item.vehicleType}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">载重：</text>
+            <text class="value">{{item.loadCapacity}}</text>
+          </view>
+        </view>
+        <view class="vehicle-location">
+          <t-icon name="location" size="24rpx" color="#666" />
+          <text>{{item.currentLocation}}</text>
+        </view>
+        <view class="vehicle-footer">
+          <text class="last-update">更新时间：{{item.lastUpdate}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 司机管理 -->
+  <view class="driver-section">
+    <view class="section-header">
+      <view class="section-title">司机管理</view>
+      <view class="section-more" bindtap="manageDrivers">
+        <text>查看全部</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="driver-list">
+      <view 
+        wx:for="{{driverList}}" 
+        wx:key="id"
+        class="driver-card"
+        data-id="{{item.id}}"
+        bindtap="viewDriverDetail"
+      >
+        <view class="driver-header">
+          <view class="driver-name">{{item.name}}</view>
+          <view class="driver-rating">
+            <t-icon name="star-filled" size="24rpx" color="#FFB800" />
+            <text>{{item.rating}}</text>
+          </view>
+        </view>
+        <view class="driver-vehicle">车牌：{{item.vehiclePlate}}</view>
+        <view class="driver-stats">
+          <view class="stat-item">
+            <text class="stat-value">{{item.completedOrders}}</text>
+            <text class="stat-label">完成订单</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-value">{{item.status === 'available' ? '空闲' : '忙碌'}}</text>
+            <text class="stat-label">当前状态</text>
+          </view>
+        </view>
+        <view class="driver-contact">
+          <text class="phone">{{item.phone}}</text>
+          <view 
+            class="call-driver"
+            data-phone="{{item.phone}}"
+            bindtap="callDriver"
+            catchtap="callDriver"
+          >
+            <t-icon name="call" size="32rpx" color="#0052D9" />
+          </view>
+        </view>
+        <view class="driver-footer">
+          <text class="join-date">入职时间：{{item.joinDate}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

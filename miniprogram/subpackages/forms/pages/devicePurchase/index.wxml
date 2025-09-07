@@ -1,0 +1,44 @@
+<!-- pages/devicePurchase/index.wxml -->
+<view class="device-purchase-container">
+  <t-navbar title="设备购买" left-arrow />
+  
+  <view class="device-list">
+    <block wx:for="{{deviceList}}" wx:key="id">
+      <t-cell
+        title="{{item.name}}"
+        description="型号: {{item.model}} | 库存: {{item.stock}}"
+        note="¥{{item.price}}"
+        hover
+        image="{{item.image}}"
+        bind:tap="viewDeviceDetail"
+        data-id="{{item.id}}"
+      >
+        <view slot="footer" class="cell-footer">
+          <t-button size="small" theme="primary" icon="cart" bind:tap="addToCart" data-id="{{item.id}}">加入购物车</t-button>
+        </view>
+      </t-cell>
+    </block>
+  </view>
+  
+  <view class="cart-section" wx:if="{{cart.length > 0}}">
+    <view class="section-title">购物车</view>
+    <view class="cart-list">
+      <block wx:for="{{cart}}" wx:key="id">
+        <t-cell
+          title="{{item.name}} {{item.model}}"
+          description="数量: {{item.quantity}}"
+          note="¥{{item.price * item.quantity}}"
+        >
+          <view slot="footer">
+            <t-button size="small" theme="danger" variant="outline" icon="close" bind:tap="removeFromCart" data-id="{{item.id}}">移除</t-button>
+          </view>
+        </t-cell>
+      </block>
+    </view>
+    
+    <view class="cart-footer">
+      <view class="total-amount">总计: <text class="amount">¥{{totalAmount.toFixed(2)}}</text></view>
+      <t-button theme="primary" size="medium" bind:tap="submitOrder">提交订单</t-button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,70 @@
+{
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于显示您与车辆的相对位置"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "pages": [
+    "pages/login/index",
+    "pages/roleSelect/index",
+    "pages/roleAuth/index",
+    "pages/shipper/index",
+    "pages/carrier/index",
+    "pages/driver/index",
+    "pages/admin/index",
+    "pages/vehicle/index",
+    "pages/index/index",
+    "pages/chargingStation/index",
+    "pages/profile/index",
+    "pages/chargingStationDetail/index",
+    "pages/statistics/index",
+    "pages/vehicleHistory/index",
+    "pages/driverManagement/index",
+    "pages/driverDetail/index",
+    "pages/costManagement/index",
+    "pages/costRecord/index",
+    "pages/maintenanceForm/index",
+    "pages/expenseForm/index",
+    "pages/dataSync/index",
+    "pages/syncTest/index",
+    "pages/expenseApproval/index",
+    "pages/deviceManagement/index",
+    "pages/devicePurchase/index",
+    "pages/etcService/index",
+    "pages/customerService/index",
+    "pages/vehicleManagement/index",
+    "pages/systemTest/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1A73E8",
+    "navigationBarTitleText": "智能物流管理平台",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/vehicle/index",
+        "text": "运营"
+      },
+      {
+        "pagePath": "pages/chargingStation/index",
+        "text": "充电"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "工作台"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {}
+}

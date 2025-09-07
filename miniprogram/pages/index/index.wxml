@@ -1,0 +1,249 @@
+<!-- pages/index/index.wxml -->
+<view class="container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar">
+    <view class="status-left">
+      <view class="welcome">{{welcomeMessage}}</view>
+      <view class="driver-status {{hasCurrentOrder ? 'busy' : 'free'}}">
+        <t-icon name="{{hasCurrentOrder ? 'car' : 'user'}}" size="32rpx" />
+        <text>{{hasCurrentOrder ? '运输中' : '空闲'}}</text>
+      </view>
+    </view>
+    <view class="status-right">
+      <view class="weather">
+        <t-icon name="notification" size="40rpx" />
+        <text>21°C</text>
+      </view>
+      <view class="time">{{currentTime}}</view>
+    </view>
+  </view>
+
+  <!-- 有当前订单时的界面 -->
+  <block wx:if="{{hasCurrentOrder}}">
+    <!-- 当前订单卡片 -->
+    <view class="order-card">
+      <view class="order-header">
+        <view class="order-id">订单号：{{currentOrder.id}}</view>
+        <view class="order-status">运输中</view>
+      </view>
+      
+      <view class="order-content">
+        <view class="order-route">
+          <view class="pickup">
+            <t-icon name="location" size="36rpx" color="#0052D9" />
+            <text>{{currentOrder.pickupAddress.name}}</text>
+          </view>
+          <view class="route-line"></view>
+          <view class="delivery">
+            <t-icon name="location-anchor" size="36rpx" color="#FF9D00" />
+            <text>{{currentOrder.deliveryAddress.name}}</text>
+          </view>
+        </view>
+        
+        <view class="order-info">
+          <view class="info-item">
+            <text class="label">货物</text>
+            <text class="value">{{currentOrder.cargo.name}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">重量</text>
+            <text class="value">{{currentOrder.cargo.weight}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">客户</text>
+            <text class="value">{{currentOrder.customer.name}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="order-progress">
+        <view class="progress-bar">
+          <view class="progress-inner" style="width: {{drivingData.completedPercentage}}%"></view>
+        </view>
+        <view class="progress-text">已完成 {{drivingData.completedPercentage}}%</view>
+      </view>
+      
+      <view class="order-actions">
+        <view class="action-btn" bindtap="contactCustomer">
+          <t-icon name="call" size="40rpx" />
+          <text>联系客户</text>
+        </view>
+        <view class="action-btn" bindtap="viewOrderDetail">
+          <t-icon name="file-copy" size="40rpx" />
+          <text>订单详情</text>
+        </view>
+        <view class="action-btn" bindtap="navigateToDestination">
+          <t-icon name="location" size="40rpx" />
+          <text>导航</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 地图区域 -->
+    <view class="map-container">
+      <map 
+        id="map"
+        class="map" 
+        longitude="{{mapCenter.longitude}}" 
+        latitude="{{mapCenter.latitude}}" 
+        scale="{{mapScale}}" 
+        markers="{{markers}}" 
+        polyline="{{polyline}}"
+        show-location
+      >
+        <!-- 地图控制按钮 -->
+        <cover-view class="map-controls">
+          <cover-view class="control-btn" bindtap="zoomIn">
+            <cover-view class="control-icon">+</cover-view>
+          </cover-view>
+          <cover-view class="control-btn" bindtap="zoomOut">
+            <cover-view class="control-icon">-</cover-view>
+          </cover-view>
+          <cover-view class="control-btn" bindtap="moveToCurrentLocation">
+            <cover-view class="control-icon">⊙</cover-view>
+          </cover-view>
+        </cover-view>
+      </map>
+    </view>
+    
+    <!-- 行驶数据面板 -->
+    <view class="driving-data-panel {{isDrivingDataExpanded ? 'expanded' : ''}}" bindtap="toggleDrivingDataPanel">
+      <view class="panel-header">
+        <view class="panel-title">行驶数据</view>
+        <t-icon name="{{isDrivingDataExpanded ? 'chevron-down' : 'chevron-up'}}" size="32rpx" />
+      </view>
+      
+      <view class="panel-content">
+        <view class="data-row">
+          <view class="data-item">
+            <view class="data-value">{{drivingData.currentSpeed}}<text class="unit">km/h</text></view>
+            <view class="data-label">当前速度</view>
+          </view>
+          <view class="data-item">
+            <view class="data-value">{{drivingData.remainingDistance}}<text class="unit">km</text></view>
+            <view class="data-label">剩余里程</view>
+          </view>
+          <view class="data-item">
+            <view class="data-value">{{drivingData.estimatedArrivalTime}}</view>
+            <view class="data-label">预计到达</view>
+          </view>
+        </view>
+        
+        <!-- 展开后显示的额外数据 -->
+        <view class="expanded-data" wx:if="{{isDrivingDataExpanded}}">
+          <view class="data-row">
+            <view class="data-item">
+              <view class="data-value">{{drivingData.averageSpeed}}<text class="unit">km/h</text></view>
+              <view class="data-label">平均速度</view>
+            </view>
+            <view class="data-item">
+              <view class="data-value">{{drivingData.fuelLevel}}<text class="unit">%</text></view>
+              <view class="data-label">油量</view>
+            </view>
+            <view class="data-item">
+              <view class="data-value">{{drivingData.temperature}}°C</view>
+              <view class="data-label">车外温度</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 安全提醒 -->
+    <view class="safety-alerts">
+      <view 
+        wx:for="{{safetyAlerts}}" 
+        wx:key="type"
+        class="alert-item {{item.level}}"
+      >
+        <t-icon name="{{item.icon}}" size="36rpx" />
+        <text>{{item.message}}</text>
+      </view>
+    </view>
+    
+    <!-- 紧急求助按钮 -->
+    <view class="emergency-help" bindtap="emergencyHelp">
+      <t-icon name="help" size="48rpx" color="#FF0000" />
+      <text>紧急求助</text>
+    </view>
+  </block>
+  
+  <!-- 无当前订单时的界面 -->
+  <block wx:else>
+    <view class="no-order-container">
+      <view class="no-order-header">
+        <t-icon name="info-circle" size="64rpx" color="#0052D9" />
+        <text>当前没有进行中的订单</text>
+      </view>
+      
+      <view class="recommended-orders">
+        <view class="section-title">推荐订单</view>
+        
+        <view 
+          wx:for="{{recommendedOrders}}" 
+          wx:key="id"
+          class="recommended-order-item"
+        >
+          <view class="order-basic-info">
+            <view class="order-route">
+              <view class="pickup">
+                <text class="label">取</text>
+                <text>{{item.pickupAddress}}</text>
+              </view>
+              <view class="delivery">
+                <text class="label">送</text>
+                <text>{{item.deliveryAddress}}</text>
+              </view>
+            </view>
+            
+            <view class="order-details">
+              <view class="detail-item">
+                <t-icon name="location" size="28rpx" />
+                <text>{{item.distance}}km</text>
+              </view>
+              <view class="detail-item">
+                <t-icon name="money-circle" size="28rpx" />
+                <text>¥{{item.payment}}</text>
+              </view>
+              <view class="detail-item">
+                <t-icon name="time" size="28rpx" />
+                <text>{{item.time}}</text>
+              </view>
+            </view>
+          </view>
+          
+          <view class="order-action">
+            <t-button 
+              theme="primary" 
+              size="small" 
+              bindtap="acceptRecommendedOrder" 
+              data-orderid="{{item.id}}"
+            >接单</t-button>
+          </view>
+        </view>
+      </view>
+      
+      <view class="quick-actions">
+        <view class="section-title">快捷功能</view>
+        <view class="quick-actions-grid">
+          <view class="quick-action-item" bindtap="navigateToOrderCenter">
+            <t-icon name="search" size="48rpx" color="#0052D9" />
+            <text>搜索订单</text>
+          </view>
+          <view class="quick-action-item" bindtap="navigateToVehicleManagement">
+            <t-icon name="car" size="48rpx" color="#00A870" />
+            <text>车辆管理</text>
+          </view>
+          <view class="quick-action-item" bindtap="navigateToStatistics">
+            <t-icon name="chart" size="48rpx" color="#ED7B2F" />
+            <text>收入统计</text>
+          </view>
+          <view class="quick-action-item" bindtap="navigateToProfile">
+            <t-icon name="user" size="48rpx" color="#9365B8" />
+            <text>个人中心</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

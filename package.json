@@ -1,0 +1,15 @@
+{
+  "name": "logistics-management-platform",
+  "version": "1.0.0",
+  "description": "智能物流管理平台小程序",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "echarts-for-weixin": "^1.0.2",
+    "tdesign-miniprogram": "^1.9.5"
+  }
+}

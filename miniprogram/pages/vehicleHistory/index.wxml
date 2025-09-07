@@ -1,0 +1,47 @@
+<!-- pages/vehicleHistory/index.wxml -->
+<view class="container">
+  <!-- 顶部车辆信息 -->
+  <view class="vehicle-info">
+    <t-cell title="{{vehicleInfo.plateNumber}}" description="{{vehicleInfo.model}}" hover>
+      <t-tag slot="note" variant="light" theme="{{vehicleInfo.status === '运行中' ? 'success' : 'warning'}}">
+        {{vehicleInfo.status}}
+      </t-tag>
+    </t-cell>
+  </view>
+
+  <!-- 时间范围选择 -->
+  <view class="time-range">
+    <view class="time-range-title">时间范围</view>
+    <view class="time-range-options">
+      <block wx:for="{{timeRange}}" wx:key="value">
+        <view 
+          class="time-range-item {{selectedTimeRange === item.value ? 'active' : ''}}" 
+          bindtap="onTimeRangeChange" 
+          data-value="{{item.value}}"
+        >
+          {{item.title}}
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 标签页切换 -->
+  <t-tabs value="{{activeTab}}" bind:change="onTabChange" t-class="custom-tabs">
+    <t-tab-panel wx:for="{{tabs}}" wx:key="index" label="{{item.title}}" value="{{index}}">
+      <!-- 图表容器 -->
+      <view class="chart-container">
+        <canvas canvas-id="historyChart" style="width: 100%; height: 100%;"></canvas>
+      </view>
+    </t-tab-panel>
+  </t-tabs>
+
+  <!-- 数据详情 -->
+  <view class="data-details">
+    <t-cell-group title="详细数据">
+      <t-cell title="总行驶里程" note="1,234 公里" hover />
+      <t-cell title="总电量消耗" note="256 kWh" hover />
+      <t-cell title="平均能耗" note="18.5 kWh/100km" hover />
+      <t-cell title="充电次数" note="12 次" hover />
+    </t-cell-group>
+  </view>
+</view>

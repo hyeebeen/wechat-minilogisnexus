@@ -1,0 +1,547 @@
+/* pages/orderCenter/index.wxss */
+page {
+  background: linear-gradient(135deg, #f5f3ff 0%, #e0e7ff 50%, #ddd6fe 100%);
+  min-height: 100vh;
+}
+
+.order-center-container {
+  padding: 0 0 120rpx 0;
+  min-height: 100vh;
+}
+
+/* 毛玻璃效果基础样式 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 32rpx rgba(139, 92, 246, 0.1);
+}
+
+/* 顶部统计卡片 */
+.stats-header {
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.stats-card {
+  padding: 40rpx;
+}
+
+.stats-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stats-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.stats-divider {
+  width: 2rpx;
+  height: 80rpx;
+  background: linear-gradient(to bottom, transparent, rgba(139, 92, 246, 0.3), transparent);
+}
+
+/* 搜索栏 */
+.search-section {
+  padding: 0 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.search-bar {
+  padding: 20rpx;
+}
+
+/* 状态标签栏 */
+.status-tabs {
+  margin-bottom: 24rpx;
+}
+
+.tabs-scroll {
+  white-space: nowrap;
+}
+
+.tabs-container {
+  display: flex;
+  padding: 0 32rpx;
+  gap: 16rpx;
+}
+
+.tab-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 20rpx 32rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  min-width: 120rpx;
+  justify-content: center;
+}
+
+.tab-item.active {
+  background: rgba(139, 92, 246, 0.15);
+  border-color: rgba(139, 92, 246, 0.3);
+  transform: translateY(-4rpx);
+}
+
+.tab-label {
+  font-size: 26rpx;
+  color: #374151;
+  font-weight: 500;
+}
+
+.tab-item.active .tab-label {
+  color: #8b5cf6;
+  font-weight: 600;
+}
+
+.tab-badge {
+  background: #ef4444;
+  color: white;
+  font-size: 20rpx;
+  padding: 4rpx 8rpx;
+  border-radius: 12rpx;
+  min-width: 24rpx;
+  text-align: center;
+}
+
+/* 快捷操作栏 */
+.quick-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.action-group {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 24rpx;
+  color: #374151;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 24rpx;
+  color: #374151;
+  font-weight: 500;
+}
+
+.filter-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+}
+
+.rotating {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 订单列表 */
+.order-list {
+  padding: 0 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.empty-container {
+  padding: 80rpx 0;
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* 按日期分组 */
+.date-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.date-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16rpx;
+}
+
+.date-text {
+  font-size: 28rpx;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.date-stats {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.date-count {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.date-amount {
+  font-size: 28rpx;
+  color: #8b5cf6;
+  font-weight: 700;
+}
+
+.order-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+/* 订单卡片 */
+.order-card {
+  padding: 32rpx;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.order-card:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* 订单头部 */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.order-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.order-no {
+  font-size: 28rpx;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.order-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4rpx;
+}
+
+.amount-value {
+  font-size: 36rpx;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+/* 订单内容 */
+.order-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 路线信息 */
+.route-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.location-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.location-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.start-dot {
+  background: #10b981;
+}
+
+.end-dot {
+  background: #ef4444;
+}
+
+.location-text {
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.4;
+}
+
+.route-line {
+  width: 2rpx;
+  height: 24rpx;
+  background: linear-gradient(to bottom, #10b981, #ef4444);
+  margin-left: 7rpx;
+}
+
+/* 订单元信息 */
+.order-meta {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 22rpx;
+  color: #6b7280;
+}
+
+.urgent-tag {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 4rpx 8rpx;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+}
+
+/* 订单备注 */
+.order-remark {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+  padding: 16rpx;
+  background: rgba(139, 92, 246, 0.05);
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* 订单操作 */
+.order-actions {
+  border-top: 1rpx solid rgba(139, 92, 246, 0.1);
+  padding-top: 20rpx;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.rating-display {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-right: auto;
+}
+
+.rating-text {
+  font-size: 24rpx;
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.cancel-reason {
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* 筛选弹窗 */
+.filter-popup {
+  background: white;
+  border-radius: 24rpx 24rpx 0 0;
+  max-height: 80vh;
+  overflow: hidden;
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.filter-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.filter-content {
+  padding: 32rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.filter-section {
+  margin-bottom: 40rpx;
+}
+
+.filter-section-title {
+  font-size: 28rpx;
+  color: #374151;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.amount-range {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.range-separator {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.filter-footer {
+  display: flex;
+  gap: 16rpx;
+  padding: 32rpx;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.filter-footer .t-button {
+  flex: 1;
+}
+
+/* 响应式适配 */
+@media (max-width: 375px) {
+  .stats-content {
+    flex-direction: column;
+    gap: 24rpx;
+  }
+  
+  .stats-divider {
+    width: 80rpx;
+    height: 2rpx;
+    background: linear-gradient(to right, transparent, rgba(139, 92, 246, 0.3), transparent);
+  }
+  
+  .action-group {
+    flex-direction: column;
+    gap: 12rpx;
+  }
+  
+  .order-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12rpx;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 12rpx;
+  }
+}
+
+/* 暗色主题适配 */
+@media (prefers-color-scheme: dark) {
+  page {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 50%, #4b5563 100%);
+  }
+  
+  .glass-card {
+    background: rgba(31, 41, 55, 0.85);
+    border-color: rgba(75, 85, 99, 0.2);
+  }
+  
+  .stats-value,
+  .amount-value,
+  .order-no {
+    color: #f9fafb;
+  }
+  
+  .stats-label,
+  .location-text,
+  .order-remark {
+    color: #d1d5db;
+  }
+}

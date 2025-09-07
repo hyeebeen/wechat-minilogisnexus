@@ -1,0 +1,7 @@
+<!-- components/sync-status/index.wxml -->
+<view class="sync-status-container" bindtap="handleTap">
+  <view class="sync-icon {{status.isOnline ? '' : 'offline'}}" animation="{{animationData}}" wx:if="{{status.showSyncIcon}}">
+    <t-icon name="sync" size="20" />
+  </view>
+  <view class="sync-badge" wx:if="{{status.pendingCount > 0}}">{{status.pendingCount > 99 ? '99+' : status.pendingCount}}</view>
+</view>

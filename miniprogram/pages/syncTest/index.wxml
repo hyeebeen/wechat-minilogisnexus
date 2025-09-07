@@ -1,0 +1,64 @@
+<!-- pages/syncTest/index.wxml -->
+<view class="sync-test-container">
+  <t-navbar title="工作台" left-arrow />
+  
+  <view class="section">
+    <view class="section-title">基础功能</view>
+    <t-grid column="4" border="{{false}}">
+      <t-grid-item text="司机管理" image="{{icons.driver}}" bind:tap="navigateTo" data-url="/pages/driverManagement/index" />
+      <t-grid-item text="司机开户码" image="{{icons.qrcode}}" bind:tap="navigateTo" data-url="/pages/driverDetail/index" />
+      <t-grid-item text="客服中心" image="{{icons.service}}" bind:tap="navigateTo" data-url="/pages/profile/index" />
+      <t-grid-item text="车辆管理" image="{{icons.vehicle}}" bind:tap="navigateTo" data-url="/pages/vehicle/index" />
+    </t-grid>
+  </view>
+  
+  <view class="section">
+    <view class="section-title">加油功能</view>
+    <t-grid column="4" border="{{false}}">
+      <t-grid-item text="充值账号" image="{{icons.account}}" bind:tap="navigateTo" data-url="/pages/costManagement/index" />
+      <t-grid-item text="充值记录" image="{{icons.record}}" bind:tap="navigateTo" data-url="/pages/dataSync/index" />
+      <t-grid-item text="订单列表" image="{{icons.order}}" bind:tap="navigateTo" data-url="/pages/maintenanceForm/index" />
+      <t-grid-item text="申诉记录" image="{{icons.appeal}}" bind:tap="navigateTo" data-url="/pages/expenseForm/index" />
+      
+      <t-grid-item text="加油设置" image="{{icons.gasSettings}}" bind:tap="navigateTo" data-url="/pages/gasStation/index" />
+      <t-grid-item text="充值分油审核" image="{{icons.gasApproval}}" bind:tap="navigateTo" data-url="/pages/chargingStation/index" />
+      <t-grid-item text="司机账单" image="{{icons.driverBill}}" bind:tap="navigateTo" data-url="/pages/vehicleHistory/index" />
+      <t-grid-item text="分配记录" image="{{icons.distribution}}" bind:tap="navigateTo" data-url="/pages/statistics/index" />
+      
+      <t-grid-item text="优惠券" image="{{icons.coupon}}" bind:tap="navigateTo" data-url="/pages/index/index" />
+      <t-grid-item text="下发管理" image="{{icons.dispatch}}" bind:tap="navigateTo" data-url="/pages/index/index" />
+      <t-grid-item text="闲置车辆油卡" image="{{icons.idleCard}}" bind:tap="navigateTo" data-url="/pages/index/index" />
+      <t-grid-item text="子车队油卡" image="{{icons.teamCard}}" bind:tap="navigateTo" data-url="/pages/index/index" />
+    </t-grid>
+  </view>
+  
+  <view class="section">
+    <view class="section-title">其他功能</view>
+    <t-grid column="4" border="{{false}}">
+      <t-grid-item text="报销审核" image="{{icons.expense}}" bind:tap="navigateToExpenseApproval" />
+      <t-grid-item text="设备管理" image="{{icons.device}}" bind:tap="navigateToDeviceManagement" />
+      <t-grid-item text="设备购买" image="{{icons.shopping}}" bind:tap="navigateToDevicePurchase" />
+      <t-grid-item text="ETC服务" image="{{icons.etc}}" bind:tap="navigateToEtcService" />
+    </t-grid>
+  </view>
+  
+  <view class="test-section">
+    <view class="section-title">测试功能</view>
+    <view class="test-actions">
+      <t-button theme="primary" size="large" block loading="{{isRunning}}" bind:tap="runAllTests">运行所有测试</t-button>
+      
+      <view class="action-group">
+        <t-button theme="primary" variant="outline" size="medium" loading="{{isRunning}}" bind:tap="testOfflineDataSync">测试离线数据同步</t-button>
+        <t-button theme="primary" variant="outline" size="medium" loading="{{isRunning}}" bind:tap="testDataStats">测试数据统计</t-button>
+        <t-button theme="danger" variant="outline" size="medium" bind:tap="clearResults">清除结果</t-button>
+      </view>
+    </view>
+    
+    <view class="test-results">
+      <view class="results-title">测试结果</view>
+      <scroll-view scroll-y class="results-content">
+        <text>{{testResults || '点击上方按钮开始测试'}}</text>
+      </scroll-view>
+    </view>
+  </view>
+</view>

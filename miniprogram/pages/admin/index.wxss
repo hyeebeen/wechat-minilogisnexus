@@ -1,0 +1,404 @@
+/* pages/admin/index.wxss - 管理员专属页面样式 */
+.container {
+  padding: 32rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 页面标题 */
+.page-header {
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 8rpx;
+}
+
+.header-subtitle {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 平台统计 */
+.platform-stats {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 24rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.stat-number {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #0052D9;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  margin-bottom: 32rpx;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx;
+}
+
+.action-item {
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-icon {
+  margin-bottom: 16rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: #333;
+}
+
+/* 用户统计 */
+.user-stats-section {
+  margin-bottom: 32rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-more {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #0052D9;
+  gap: 8rpx;
+}
+
+.user-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.user-stat-card {
+  background: white;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon {
+  flex-shrink: 0;
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-content .stat-number {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 4rpx;
+}
+
+.stat-content .stat-label {
+  font-size: 22rpx;
+  color: #666;
+}
+
+/* 订单统计 */
+.order-stats-section {
+  margin-bottom: 32rpx;
+}
+
+.order-stats-list {
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.order-stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.order-stat-item:last-child {
+  margin-bottom: 0;
+}
+
+.stat-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  min-width: 200rpx;
+}
+
+.stat-info .stat-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.stat-info .stat-number {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #0052D9;
+}
+
+.stat-bar {
+  flex: 1;
+  height: 8rpx;
+  background: #f0f0f0;
+  border-radius: 4rpx;
+  margin-left: 24rpx;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.stat-fill.pending {
+  background: #E37318;
+}
+
+.stat-fill.in_transit {
+  background: #00A870;
+}
+
+.stat-fill.completed {
+  background: #0052D9;
+}
+
+.stat-fill.cancelled {
+  background: #D54941;
+}
+
+/* 最新订单 */
+.recent-orders-section {
+  margin-bottom: 32rpx;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.order-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.order-no {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.order-status {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  color: white;
+}
+
+.order-status.pending {
+  background: #E37318;
+}
+
+.order-status.in_transit {
+  background: #00A870;
+}
+
+.order-status.completed {
+  background: #0052D9;
+}
+
+.order-parties {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.shipper, .carrier {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.order-cargo {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.create-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.amount {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #0052D9;
+}
+
+/* 系统通知 */
+.system-notices-section {
+  margin-bottom: 32rpx;
+}
+
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.notice-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.notice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.notice-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.notice-type {
+  padding: 4rpx 8rpx;
+  border-radius: 12rpx;
+}
+
+.notice-type.warning {
+  background: #FFF2E8;
+  color: #E37318;
+}
+
+.notice-type.info {
+  background: #E8F4FF;
+  color: #0052D9;
+}
+
+.notice-content {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.notice-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 管理功能 */
+.management-functions {
+  margin-bottom: 32rpx;
+}
+
+.function-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24rpx;
+}
+
+.function-item {
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.function-icon {
+  margin-bottom: 16rpx;
+}
+
+.function-text {
+  font-size: 24rpx;
+  color: #333;
+}
+
+/* 响应式适配 */
+@media (max-width: 750rpx) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .function-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

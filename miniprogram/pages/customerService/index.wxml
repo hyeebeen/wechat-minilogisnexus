@@ -1,0 +1,75 @@
+<!-- pages/customerService/index.wxml -->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">客服中心</text>
+  </view>
+  
+  <!-- 客服热线 -->
+  <view class="card service-card">
+    <view class="card-title">客服热线</view>
+    <view class="hotline-container">
+      <view class="hotline">{{serviceHotline}}</view>
+      <view class="working-hours">工作时间：{{workingHours}}</view>
+      <view class="action-buttons">
+        <t-button theme="primary" size="small" icon="call" bindtap="callServiceHotline">拨打电话</t-button>
+        <t-button theme="default" size="small" icon="copy" bindtap="copyServiceHotline">复制号码</t-button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 在线客服 -->
+  <view class="card service-card">
+    <view class="card-title">在线客服</view>
+    <view class="online-service">
+      <t-button icon="chat" block theme="primary" bindtap="contactOnlineService">联系在线客服</t-button>
+      <view class="tip">在线客服会在工作时间内尽快回复您的问题</view>
+    </view>
+  </view>
+  
+  <!-- 常见问题 -->
+  <view class="card service-card">
+    <view class="card-title">常见问题</view>
+    <view class="faq-list">
+      <view class="faq-item" wx:for="{{commonQuestions}}" wx:key="index" bindtap="toggleQuestion" data-index="{{index}}">
+        <view class="faq-title">
+          <text>{{item.title}}</text>
+          <t-icon name="{{item.expanded ? 'chevron-up' : 'chevron-down'}}" size="20" />
+        </view>
+        <view class="faq-answer {{item.expanded ? 'expanded' : ''}}">
+          {{item.answer}}
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 意见反馈 -->
+  <view class="card service-card">
+    <view class="card-title">意见反馈</view>
+    <view class="feedback-form">
+      <view class="form-item">
+        <view class="form-label">反馈类型</view>
+        <t-radio-group value="{{selectedType}}" bind:change="onTypeChange">
+          <t-radio wx:for="{{feedbackTypes}}" wx:key="value" value="{{item.value}}" label="{{item.label}}" />
+        </t-radio-group>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">反馈内容</view>
+        <t-textarea value="{{feedbackContent}}" placeholder="请详细描述您遇到的问题或建议" maxlength="500" disableDefaultPadding="{{true}}" autosize bindinput="onContentInput" />
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">联系方式（选填）</view>
+        <t-input value="{{contactInfo}}" placeholder="电话或邮箱，方便我们联系您" bindinput="onContactInput" />
+      </view>
+      
+      <view class="submit-button">
+        <t-button theme="primary" block bindtap="submitFeedback">提交反馈</t-button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 底部占位 -->
+  <view style="height: 40rpx;"></view>
+</view>

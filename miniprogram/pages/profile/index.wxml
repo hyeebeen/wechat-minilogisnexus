@@ -1,0 +1,122 @@
+<!-- pages/profile/index.wxml -->
+<scroll-view scroll-y class="container" enhanced="{{true}}" show-scrollbar="{{false}}">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">工作台</text>
+    <view class="header-right">
+      <t-icon name="ellipsis" size="24" />
+      <t-icon name="scan" size="24" class="scan-icon" />
+    </view>
+  </view>
+  
+  <!-- 用户信息 -->
+  <view class="user-info" bindtap="login">
+    <t-avatar icon="user" size="large"></t-avatar>
+    <view class="user-name">{{userInfo.nickname}}</view>
+    <t-icon name="chevron-right" size="20" color="#999" />
+  </view>
+  
+  <!-- 账户信息 -->
+  <view class="account-info">
+    <view class="account-item">
+      <view class="account-value">{{accountInfo.balance}}</view>
+      <view class="account-label">账户余额</view>
+    </view>
+    <view class="account-item">
+      <view class="account-value">{{accountInfo.availableBalance}}</view>
+      <view class="account-label">可分配余额</view>
+    </view>
+    <view class="account-item">
+      <view class="account-value">{{accountInfo.chargingCardBalance}}</view>
+      <view class="account-label">充电卡余额</view>
+    </view>
+  </view>
+  
+  <!-- 年度账单 -->
+  <view class="annual-bill">
+    <view class="bill-header">
+      <text class="bill-title">年度账单</text>
+      <view class="year-selector" bindtap="changeYear">
+        <text>{{annualBill.year}}</text>
+        <t-icon name="chevron-down" size="16" />
+      </view>
+    </view>
+    
+    <view class="bill-content">
+      <view class="bill-item">
+        <view class="bill-value">{{annualBill.saved}}元</view>
+        <view class="bill-label">本年已节省</view>
+      </view>
+      <view class="bill-item">
+        <view class="bill-value">{{annualBill.consumption}}元</view>
+        <view class="bill-label">本年累计消费</view>
+      </view>
+      <view class="bill-item">
+        <view class="bill-value">{{annualBill.powerConsumption}}度</view>
+        <view class="bill-label">本年累计充电</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 基础功能 -->
+  <view class="function-section">
+    <view class="section-title">基础功能</view>
+    <view class="function-grid">
+      <view 
+        class="function-item" 
+        wx:for="{{basicFunctions}}" 
+        wx:key="index"
+        bindtap="onFunctionTap"
+        data-index="{{index}}"
+        data-type="basic"
+      >
+        <view class="function-icon">
+          <t-icon name="{{item.icon}}" size="28" />
+        </view>
+        <view class="function-text">{{item.text}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 充电功能 -->
+  <view class="function-section">
+    <view class="section-title">充电功能</view>
+    <view class="function-grid">
+      <view 
+        class="function-item" 
+        wx:for="{{chargingFunctions}}" 
+        wx:key="index"
+        bindtap="onFunctionTap"
+        data-index="{{index}}"
+        data-type="charging"
+      >
+        <view class="function-icon">
+          <t-icon name="{{item.icon}}" size="28" />
+        </view>
+        <view class="function-text">{{item.text}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 其他功能 -->
+  <view class="function-section">
+    <view class="section-title">其他功能</view>
+    <view class="function-grid">
+      <view 
+        class="function-item" 
+        wx:for="{{otherFunctions}}" 
+        wx:key="index"
+        bindtap="onOtherFunctionTap"
+        data-index="{{index}}"
+      >
+        <view class="function-icon">
+          <t-icon name="{{item.icon}}" size="28" />
+        </view>
+        <view class="function-text">{{item.text}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 底部占位，确保内容不被底部导航栏遮挡 -->
+  <view style="height: 100rpx;"></view>
+</scroll-view>

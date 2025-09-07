@@ -1,0 +1,86 @@
+<!-- pages/driverManagement/index.wxml -->
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar">
+    <t-search
+      value="{{searchValue}}"
+      placeholder="搜索司机姓名/手机号/车牌号"
+      bind:change="onSearchChange"
+      bind:clear="onSearchClear"
+    />
+  </view>
+
+  <!-- 标签页切换 -->
+  <t-tabs value="{{activeTab}}" bind:change="onTabChange" t-class="custom-tabs">
+    <t-tab-panel wx:for="{{tabs}}" wx:key="status" label="{{item.title}}" value="{{index}}">
+      <!-- 排序选项 -->
+      <view class="sort-options">
+        <view class="sort-title">排序方式：</view>
+        <view class="sort-items">
+          <view 
+            wx:for="{{sortOptions}}" 
+            wx:key="value" 
+            class="sort-item {{currentSort === item.value ? 'active' : ''}}"
+            bindtap="onSortChange"
+            data-value="{{item.value}}"
+          >
+            {{item.text}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 司机列表 -->
+      <view class="driver-list">
+        <block wx:if="{{filteredDrivers.length > 0}}">
+          <view 
+            class="driver-card" 
+            wx:for="{{filteredDrivers}}" 
+            wx:key="id"
+            bindtap="viewDriverDetail"
+            data-id="{{item.id}}"
+          >
+            <view class="driver-avatar">
+              <t-avatar 
+                image="{{item.avatar}}" 
+                icon="{{!item.avatar ? 'user' : ''}}" 
+                size="large"
+              />
+            </view>
+            <view class="driver-info">
+              <view class="driver-name">
+                {{item.name}}
+                <t-tag wx:if="{{item.status === 'active'}}" theme="success" variant="light" size="small">在岗</t-tag>
+                <t-tag wx:else theme="warning" variant="light" size="small">休息</t-tag>
+              </view>
+              <view class="driver-meta">
+                <view class="driver-rating">
+                  <t-icon name="star-filled" size="small" color="#FFD700" />
+                  <text>{{item.rating}}</text>
+                </view>
+                <view class="driver-seniority">工龄: {{item.seniority}}年</view>
+                <view class="driver-orders">完成订单: {{item.completedOrders}}</view>
+              </view>
+              <view class="driver-vehicle">车牌号: {{item.vehiclePlate}}</view>
+            </view>
+            <view class="driver-actions">
+              <t-icon 
+                name="call" 
+                size="24" 
+                catchtap="callDriver" 
+                data-phone="{{item.phone}}"
+              />
+            </view>
+          </view>
+        </block>
+        <view wx:else class="empty-list">
+          <t-empty icon="info-circle-filled" description="暂无符合条件的司机" />
+        </view>
+      </view>
+    </t-tab-panel>
+  </t-tabs>
+
+  <!-- 添加新司机按钮 -->
+  <view class="add-driver-btn">
+    <t-fab icon="add" bind:click="addNewDriver" aria-label="添加司机" />
+  </view>
+</view>

@@ -1,0 +1,152 @@
+/**app.wxss**/
+/* 使用本地字体文件替代 TDesign 远程字体加载 */
+@font-face {
+  font-family: t;
+  src: url('assets/fonts/t.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 确保图标字体正确显示 */
+.t-icon {
+  font-family: t, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif !important;
+}
+page {
+  --primary-color: #1A73E8;
+  --accent-color: #FF9800;
+  --background-color: #F5F5F5;
+  --text-color: #333333;
+  --text-color-light: #999999;
+  --border-color: #EEEEEE;
+  --font-family-base: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  
+  background-color: var(--background-color);
+  font-family: var(--font-family-base);
+  font-size: 14px;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+/* 全局文本样式，防止文本不必要的换行 */
+.text-nowrap {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 全局卡片样式增强 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 32rpx rgba(139, 92, 246, 0.1);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.card {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.text-accent {
+  color: var(--accent-color);
+}
+
+.text-light {
+  color: var(--text-color-light);
+}
+
+.text-bold {
+  font-weight: 500;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.padding {
+  padding: 16px;
+}
+
+.padding-sm {
+  padding: 8px;
+}
+
+.margin {
+  margin: 16px;
+}
+
+.margin-sm {
+  margin: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 12px;
+  border-radius: 10px;
+  background-color: var(--accent-color);
+  color: #FFFFFF;
+}
+
+.status-running {
+  color: #4CAF50;
+}
+
+.status-stopped {
+  color: #9E9E9E;
+}
+
+.status-warning {
+  color: #FF9800;
+}
+
+.status-error {
+  color: #F44336;
+}

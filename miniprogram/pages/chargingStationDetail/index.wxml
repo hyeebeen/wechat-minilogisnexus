@@ -1,0 +1,217 @@
+<!-- pages/chargingStationDetail/index.wxml -->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <t-icon name="chevron-left" size="24" />
+    </view>
+    <view class="nav-title">充电站详情</view>
+    <view class="nav-actions">
+      <view class="nav-action" bindtap="toggleCollect">
+        <t-icon name="{{isCollected ? 'star-filled' : 'star'}}" size="24" color="{{isCollected ? '#FFD700' : '#333'}}" />
+      </view>
+      <view class="nav-action" bindtap="toggleShareMenu">
+        <t-icon name="share" size="24" />
+      </view>
+    </view>
+  </view>
+  
+  <!-- 分享菜单 -->
+  <view class="share-menu {{showShareMenu ? 'show' : ''}}" wx:if="{{showShareMenu}}">
+    <view class="share-overlay" bindtap="toggleShareMenu"></view>
+    <view class="share-content">
+      <view class="share-title">分享到</view>
+      <view class="share-options">
+        <view class="share-option" bindtap="shareToWechat">
+          <t-icon name="logo-wechat" size="32" color="#07C160" />
+          <text>微信</text>
+        </view>
+        <view class="share-option" bindtap="shareToWechat">
+          <t-icon name="friends" size="32" color="#07C160" />
+          <text>朋友圈</text>
+        </view>
+      </view>
+      <view class="share-cancel" bindtap="toggleShareMenu">取消</view>
+    </view>
+  </view>
+  
+  <!-- 充电站基本信息 -->
+  <view class="station-header" wx:if="{{station}}">
+    <view class="station-name-row">
+      <view class="station-name">{{station.name}}</view>
+      <view class="station-brand">
+        <t-tag theme="primary" variant="light" size="small">{{station.brand}}</t-tag>
+      </view>
+    </view>
+    
+    <view class="station-address-row">
+      <t-icon name="location" size="16" color="#666" />
+      <view class="station-address">{{station.address}}</view>
+      <view class="station-distance">{{station.distance}}km</view>
+    </view>
+    
+    <view class="station-info-row">
+      <view class="info-item">
+        <view class="info-label">充电功率</view>
+        <view class="info-value">{{station.power}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">空闲/总数</view>
+        <view class="info-value">{{station.availableCount}}/{{station.totalCount}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">充电价格</view>
+        <view class="info-value price">¥{{station.price}}/度</view>
+      </view>
+    </view>
+    
+    <view class="station-price-row">
+      <view class="price-info">
+        <text class="price-label">充电价 ¥</text>
+        <text class="price-value">{{station.price}}</text>
+        <text class="price-original">原价 ¥ {{station.originalPrice}}</text>
+        <text class="price-discount">直降{{station.discount}}元</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <view class="action-button" bindtap="navigateToStation">
+      <t-icon name="location" size="24" color="#1A73E8" />
+      <text>导航</text>
+    </view>
+    <view class="action-button" bindtap="callStation">
+      <t-icon name="call" size="24" color="#1A73E8" />
+      <text>电话</text>
+    </view>
+  </view>
+  
+  <!-- 标签页 -->
+  <t-tabs value="{{activeTab}}" bind:change="onTabChange" t-class="custom-tabs">
+    <t-tab-panel label="{{tabs[0]}}" value="0">
+      <!-- 充电桩列表 -->
+      <view class="chargers-list">
+        <view class="chargers-header">
+          <view class="chargers-title">充电桩列表</view>
+          <view class="chargers-count">共{{chargers.length}}个</view>
+        </view>
+        
+        <view class="charger-item" wx:for="{{chargers}}" wx:key="id">
+          <view class="charger-info">
+            <view class="charger-name">{{item.name}}</view>
+            <view class="charger-power">{{item.power}}</view>
+          </view>
+          <view class="charger-status">
+            <view class="status-tag {{item.status === 'AVAILABLE' ? 'available' : 'occupied'}}">
+              {{item.status === 'AVAILABLE' ? '空闲' : '占用'}}
+            </view>
+            <view class="charger-price">¥{{item.price}}/度</view>
+          </view>
+          <view class="charger-queue" wx:if="{{item.status === 'OCCUPIED' && item.queueCount > 0}}">
+            <t-icon name="user-circle" size="16" color="#666" />
+            <text>排队{{item.queueCount}}人</text>
+          </view>
+        </view>
+      </view>
+    </t-tab-panel>
+    
+    <t-tab-panel label="{{tabs[1]}}" value="1">
+      <!-- 评价列表 -->
+      <view class="comments-list">
+        <view class="comments-header">
+          <view class="comments-title">用户评价</view>
+          <view class="comments-count">共{{comments.length}}条</view>
+        </view>
+        
+        <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+          <view class="comment-user">
+            <view class="user-avatar">
+              <t-icon name="user-circle" size="32" color="#1A73E8" />
+            </view>
+            <view class="user-info">
+              <view class="user-name">{{item.userName}}</view>
+              <view class="comment-rating">
+                <t-icon wx:for="{{item.rating}}" wx:key="index" name="star-filled" size="16" color="#FFD700" />
+              </view>
+            </view>
+            <view class="comment-time">{{item.time}}</view>
+          </view>
+          <view class="comment-content">{{item.content}}</view>
+        </view>
+      </view>
+    </t-tab-panel>
+    
+    <t-tab-panel label="{{tabs[2]}}" value="2">
+      <!-- 详情信息 -->
+      <view class="detail-info">
+        <view class="detail-section">
+          <view class="detail-title">充电站信息</view>
+          <view class="detail-item">
+            <view class="detail-label">营业时间</view>
+            <view class="detail-value">{{station.openTime || '24小时'}}</view>
+          </view>
+          <view class="detail-item">
+            <view class="detail-label">服务电话</view>
+            <view class="detail-value">{{station.phone || '400-1234-5678'}}</view>
+          </view>
+          <view class="detail-item">
+            <view class="detail-label">支付方式</view>
+            <view class="detail-value">{{station.paymentMethods ? station.paymentMethods.join('、') : '微信支付、支付宝、充电卡'}}</view>
+          </view>
+          <view class="detail-item">
+            <view class="detail-label">充电接口</view>
+            <view class="detail-value">{{station.connectorTypes ? station.connectorTypes.join('、') : '国标、特斯拉'}}</view>
+          </view>
+          <view class="detail-item">
+            <view class="detail-label">用户评分</view>
+            <view class="detail-value rating">
+              {{station.rating || '4.8'}}
+              <view class="rating-stars">
+                <t-icon wx:for="{{5}}" wx:key="index" name="{{index < Math.floor(station.rating || 4.8) ? 'star-filled' : 'star'}}" size="16" color="{{index < Math.floor(station.rating || 4.8) ? '#FFD700' : '#CCCCCC'}}" />
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <view class="detail-section">
+          <view class="detail-title">周边设施</view>
+          <view class="facility-list">
+            <block wx:if="{{station.facilities && station.facilities.length > 0}}">
+              <view class="facility-item" wx:for="{{station.facilities}}" wx:key="index">
+                <t-icon wx:if="{{item === '便利店'}}" name="shop" size="20" />
+                <t-icon wx:elif="{{item === '咖啡厅'}}" name="coffee" size="20" />
+                <t-icon wx:elif="{{item === '洗手间'}}" name="toilet" size="20" />
+                <t-icon wx:elif="{{item === '免费WiFi'}}" name="wifi" size="20" />
+                <t-icon wx:elif="{{item === '休息区'}}" name="sofa" size="20" />
+                <t-icon wx:elif="{{item === '餐厅'}}" name="food" size="20" />
+                <t-icon wx:elif="{{item === '停车场'}}" name="parking" size="20" />
+                <t-icon wx:elif="{{item === '超市'}}" name="cart" size="20" />
+                <t-icon wx:else name="shop" size="20" />
+                <text>{{item}}</text>
+              </view>
+            </block>
+            <block wx:else>
+              <view class="facility-item">
+                <t-icon name="shop" size="20" />
+                <text>便利店</text>
+              </view>
+              <view class="facility-item">
+                <t-icon name="coffee" size="20" />
+                <text>咖啡厅</text>
+              </view>
+              <view class="facility-item">
+                <t-icon name="toilet" size="20" />
+                <text>洗手间</text>
+              </view>
+              <view class="facility-item">
+                <t-icon name="wifi" size="20" />
+                <text>免费WiFi</text>
+              </view>
+            </block>
+          </view>
+        </view>
+      </view>
+    </t-tab-panel>
+  </t-tabs>
+</view>

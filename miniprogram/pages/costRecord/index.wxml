@@ -1,0 +1,137 @@
+<!-- pages/costRecord/index.wxml -->
+<view class="cost-record-container">
+  <t-navbar title="快捷记录成本" left-arrow bind:go-back="goBack" />
+  
+  <!-- 拍照上传区域 -->
+  <view class="upload-section">
+    <view class="section-title">拍照上传</view>
+    <view class="upload-tips">拍摄发票、收据等凭证，系统将自动识别内容</view>
+    
+    <view class="image-upload-area">
+      <view class="image-list">
+        <view 
+          class="image-item" 
+          wx:for="{{imageList}}" 
+          wx:key="index"
+          bindtap="previewImage"
+          data-index="{{index}}"
+        >
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="delete-btn" catchtap="deleteImage" data-index="{{index}}">
+            <t-icon name="close" size="16" />
+          </view>
+        </view>
+        
+        <view class="upload-btn" bindtap="chooseImage" wx:if="{{imageList.length < 9}}">
+          <t-icon name="camera" size="32" />
+          <text>拍照/上传</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 成本信息表单 -->
+  <view class="form-section">
+    <view class="section-title">成本信息</view>
+    
+    <t-cell-group>
+      <!-- 选择车辆 -->
+      <t-cell 
+        title="选择车辆" 
+        arrow 
+        note="{{vehicleId ? selectedVehiclePlate : '请选择'}}"
+        bind:tap="openVehicleSelect"
+      />
+      
+      <!-- 成本类型 -->
+      <t-cell 
+        title="成本类型" 
+        arrow 
+        note="{{costType || '请选择'}}"
+        bind:tap="openTypeSelect"
+      />
+      
+      <!-- 金额 -->
+      <t-cell title="金额">
+        <t-input
+          slot="note"
+          type="digit"
+          placeholder="请输入金额"
+          value="{{costAmount}}"
+          bind:change="onAmountInput"
+          suffix="元"
+        />
+      </t-cell>
+      
+      <!-- 日期 -->
+      <t-cell title="日期" note="{{currentDate}}" />
+      
+      <!-- 描述 -->
+      <t-cell title="描述">
+        <t-textarea
+          slot="note"
+          placeholder="请输入描述信息"
+          value="{{description}}"
+          bind:change="onDescriptionInput"
+          maxlength="100"
+          indicator
+        />
+      </t-cell>
+    </t-cell-group>
+  </view>
+  
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <t-button theme="primary" size="large" block bind:tap="submitForm">提交</t-button>
+  </view>
+  
+  <!-- 车辆选择弹出层 -->
+  <t-popup visible="{{showVehicleSelect}}" bind:visible-change="closeVehicleSelect" placement="bottom">
+    <view class="popup-container">
+      <view class="popup-header">
+        <view class="popup-title">选择车辆</view>
+        <t-icon name="close" size="24" bind:tap="closeVehicleSelect" />
+      </view>
+      <view class="popup-content">
+        <t-cell-group>
+          <t-cell
+            wx:for="{{vehicleList}}"
+            wx:key="id"
+            title="{{item.plateNumber}}"
+            description="{{item.model}}"
+            hover
+            data-id="{{item.id}}"
+            bind:tap="onVehicleSelect"
+          />
+        </t-cell-group>
+      </view>
+    </view>
+  </t-popup>
+  
+  <!-- 成本类型选择弹出层 -->
+  <t-popup visible="{{showTypeSelect}}" bind:visible-change="closeTypeSelect" placement="bottom">
+    <view class="popup-container">
+      <view class="popup-header">
+        <view class="popup-title">选择成本类型</view>
+        <t-icon name="close" size="24" bind:tap="closeTypeSelect" />
+      </view>
+      <view class="popup-content">
+        <t-picker
+          columns="{{[costTypes]}}"
+          visible="{{showTypeSelect}}"
+          bind:confirm="onTypeSelect"
+          bind:cancel="closeTypeSelect"
+        />
+      </view>
+    </view>
+  </t-popup>
+  
+  <!-- 提交成功提示 -->
+  <t-popup visible="{{showSuccess}}" placement="center">
+    <view class="success-popup">
+      <t-icon name="check-circle" size="48" color="#07C160" />
+      <view class="success-title">提交成功</view>
+      <view class="success-desc">成本记录已保存，正在返回...</view>
+    </view>
+  </t-popup>
+</view>

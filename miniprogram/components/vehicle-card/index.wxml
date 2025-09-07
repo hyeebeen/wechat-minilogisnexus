@@ -1,0 +1,31 @@
+<!-- components/vehicle-card/index.wxml -->
+<view class="vehicle-card {{show ? 'show' : 'hide'}}">
+  <view class="vehicle-card-header">
+    <view class="vehicle-name">{{vehicle.plateNumber}}</view>
+    <view class="vehicle-call" bindtap="onCall">
+      <t-icon name="call" size="20" />
+    </view>
+  </view>
+  <view class="vehicle-location">{{vehicle.region}}</view>
+  <view class="vehicle-status-info">
+    <view class="status {{vehicle.status === 'RUNNING' ? 'status-running' : vehicle.status === 'STOPPED' ? 'status-stopped' : 'status-offline'}}">
+      {{vehicle.status === 'RUNNING' ? '行驶中 ' + vehicle.speed + 'km/h' : vehicle.status === 'STOPPED' ? '停驶' : '未联网'}}
+    </view>
+    <view class="mileage">今日里程 <text class="mileage-value">{{vehicle.mileage}}公里</text></view>
+  </view>
+  
+  <view class="action-buttons">
+    <view class="action-button" bindtap="onNavigate">
+      <t-icon name="location" size="20" />
+      <view class="button-text">导航</view>
+    </view>
+    <view class="action-button" bindtap="onViewDetail">
+      <t-icon name="chart" size="20" />
+      <view class="button-text">详情</view>
+    </view>
+    <view class="action-button" bindtap="onClose">
+      <t-icon name="close" size="20" />
+      <view class="button-text">关闭</view>
+    </view>
+  </view>
+</view>

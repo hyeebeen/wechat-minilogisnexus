@@ -1,0 +1,47 @@
+/* pages/deviceManagement/index.wxss */
+.device-management-container {
+  padding-bottom: 40rpx;
+}
+
+.filter-section {
+  margin-bottom: 20rpx;
+}
+
+.action-bar {
+  padding: 20rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.device-list {
+  padding: 0 20rpx;
+}
+
+.status-icon {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.status-normal {
+  background-color: #07c160;
+}
+
+.status-warning {
+  background-color: #ff9500;
+}
+
+.status-error {
+  background-color: #fa5151;
+}
+
+.cell-footer {
+  display: flex;
+  align-items: center;
+}
+
+.maintenance-date {
+  font-size: 24rpx;
+  color: #999;
+}

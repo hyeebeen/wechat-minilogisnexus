@@ -1,0 +1,42 @@
+<!-- pages/deviceManagement/index.wxml -->
+<view class="device-management-container">
+  <t-navbar title="设备管理" left-arrow />
+  
+  <view class="filter-section">
+    <t-tabs value="{{activeTab}}" bind:change="onTabChange">
+      <t-tab-panel label="全部设备" value="0" />
+      <t-tab-panel label="正常" value="1" />
+      <t-tab-panel label="警告" value="2" />
+      <t-tab-panel label="故障" value="3" />
+    </t-tabs>
+  </view>
+  
+  <view class="action-bar">
+    <t-button theme="primary" size="small" icon="add" bind:tap="addDevice">添加设备</t-button>
+  </view>
+  
+  <view class="device-list">
+    <block wx:for="{{deviceList}}" wx:key="id">
+      <t-cell
+        wx:if="{{activeTab === 0 || (activeTab === 1 && item.status === 'normal') || (activeTab === 2 && item.status === 'warning') || (activeTab === 3 && item.status === 'error')}}"
+        title="{{item.name}}"
+        description="型号: {{item.model}} | 安装日期: {{item.installDate}}"
+        note="{{item.vehicle}}"
+        hover
+        arrow
+        bind:tap="viewDeviceDetail"
+        data-id="{{item.id}}"
+      >
+        <view slot="left-icon" class="status-icon status-{{item.status}}"></view>
+        <view slot="footer" class="cell-footer">
+          <block wx:if="{{item.status === 'warning' || item.status === 'error'}}">
+            <t-button size="small" theme="primary" bind:tap="maintainDevice" data-id="{{item.id}}">维护</t-button>
+          </block>
+          <block wx:else>
+            <text class="maintenance-date">上次维护: {{item.lastMaintenance}}</text>
+          </block>
+        </view>
+      </t-cell>
+    </block>
+  </view>
+</view>

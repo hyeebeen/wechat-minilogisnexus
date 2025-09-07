@@ -1,0 +1,256 @@
+<!-- pages/admin/index.wxml - 管理员专属页面 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-title">管理员控制台</view>
+    <view class="header-subtitle">平台运营数据和系统管理</view>
+  </view>
+
+  <!-- 平台统计 -->
+  <view class="platform-stats">
+    <view class="section-title">平台概览</view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <view class="stat-number">{{platformStats.totalUsers}}</view>
+        <view class="stat-label">总用户数</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-number">{{platformStats.totalOrders}}</view>
+        <view class="stat-label">总订单数</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-number">{{platformStats.totalRevenue / 10000}}</view>
+        <view class="stat-label">总收入(万)</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-number">{{platformStats.activeVehicles}}</view>
+        <view class="stat-label">活跃车辆</view>
+    </view>
+  </view>
+</view>
+
+<!-- 超级管理员面板 -->
+<super-admin-panel></super-admin-panel>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="section-title">快捷操作</view>
+    <view class="actions-grid">
+      <view class="action-item" bindtap="manageUsers">
+        <view class="action-icon" style="color: #0052D9;">
+          <t-icon name="user" size="48rpx" />
+        </view>
+        <text class="action-text">用户管理</text>
+      </view>
+      <view class="action-item" bindtap="monitorOrders">
+        <view class="action-icon" style="color: #00A870;">
+          <t-icon name="monitor" size="48rpx" />
+        </view>
+        <text class="action-text">订单监控</text>
+      </view>
+      <view class="action-item" bindtap="statistics">
+        <view class="action-icon" style="color: #E37318;">
+          <t-icon name="chart" size="48rpx" />
+        </view>
+        <text class="action-text">数据统计</text>
+      </view>
+      <view class="action-item" bindtap="systemSettings">
+        <view class="action-icon" style="color: #8B5CF6;">
+          <t-icon name="setting" size="48rpx" />
+        </view>
+        <text class="action-text">系统设置</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用户统计 -->
+  <view class="user-stats-section">
+    <view class="section-header">
+      <view class="section-title">用户统计</view>
+      <view class="section-more" bindtap="manageUsers">
+        <text>用户管理</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="user-stats-grid">
+      <view class="user-stat-card">
+        <view class="stat-icon" style="color: #0052D9;">
+          <t-icon name="user" size="40rpx" />
+        </view>
+        <view class="stat-content">
+          <view class="stat-number">{{userStats.shippers}}</view>
+          <view class="stat-label">货主</view>
+        </view>
+      </view>
+      <view class="user-stat-card">
+        <view class="stat-icon" style="color: #00A870;">
+          <t-icon name="user-group" size="40rpx" />
+        </view>
+        <view class="stat-content">
+          <view class="stat-number">{{userStats.carriers}}</view>
+          <view class="stat-label">承运商</view>
+        </view>
+      </view>
+      <view class="user-stat-card">
+        <view class="stat-icon" style="color: #E37318;">
+          <t-icon name="user-circle" size="40rpx" />
+        </view>
+        <view class="stat-content">
+          <view class="stat-number">{{userStats.drivers}}</view>
+          <view class="stat-label">司机</view>
+        </view>
+      </view>
+      <view class="user-stat-card">
+        <view class="stat-icon" style="color: #8B5CF6;">
+          <t-icon name="user-setting" size="40rpx" />
+        </view>
+        <view class="stat-content">
+          <view class="stat-number">{{userStats.admins}}</view>
+          <view class="stat-label">管理员</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单统计 -->
+  <view class="order-stats-section">
+    <view class="section-header">
+      <view class="section-title">订单统计</view>
+      <view class="section-more" bindtap="monitorOrders">
+        <text>订单监控</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="order-stats-list">
+      <view 
+        wx:for="{{orderStats}}" 
+        wx:key="status"
+        class="order-stat-item"
+      >
+        <view class="stat-info">
+          <view class="stat-label">{{item.label}}</view>
+          <view class="stat-number">{{item.count}}</view>
+        </view>
+        <view class="stat-bar">
+          <view 
+            class="stat-fill {{item.status}}" 
+            style="width: {{item.count / 100}}%"
+          ></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新订单 -->
+  <view class="recent-orders-section">
+    <view class="section-header">
+      <view class="section-title">最新订单</view>
+      <view class="section-more" bindtap="monitorOrders">
+        <text>查看全部</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="order-list">
+      <view 
+        wx:for="{{recentOrders}}" 
+        wx:key="id"
+        class="order-card"
+        data-id="{{item.id}}"
+        bindtap="viewOrderDetail"
+      >
+        <view class="order-header">
+          <view class="order-no">{{item.orderNo}}</view>
+          <view class="order-status {{item.status}}">
+            <text wx:if="{{item.status === 'pending'}}">待处理</text>
+            <text wx:elif="{{item.status === 'in_transit'}}">运输中</text>
+            <text wx:else>已完成</text>
+          </view>
+        </view>
+        <view class="order-parties">
+          <text class="shipper">货主：{{item.shipperName}}</text>
+          <text class="carrier">承运商：{{item.carrierName}}</text>
+        </view>
+        <view class="order-cargo">{{item.cargoTitle}}</view>
+        <view class="order-footer">
+          <text class="create-time">创建时间：{{item.createTime}}</text>
+          <text class="amount">金额：{{item.amount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 系统通知 -->
+  <view class="system-notices-section">
+    <view class="section-header">
+      <view class="section-title">系统通知</view>
+      <view class="section-more">
+        <text>管理通知</text>
+        <t-icon name="chevron-right" size="32rpx" />
+      </view>
+    </view>
+    <view class="notice-list">
+      <view 
+        wx:for="{{systemNotices}}" 
+        wx:key="id"
+        class="notice-card"
+        data-id="{{item.id}}"
+        bindtap="viewNoticeDetail"
+      >
+        <view class="notice-header">
+          <view class="notice-title">{{item.title}}</view>
+          <view class="notice-type {{item.type}}">
+            <t-icon 
+              name="{{item.type === 'warning' ? 'error-circle' : 'info-circle'}}" 
+              size="24rpx" 
+            />
+          </view>
+        </view>
+        <view class="notice-content">{{item.content}}</view>
+        <view class="notice-time">{{item.createTime}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理功能 -->
+  <view class="management-functions">
+    <view class="section-title">管理功能</view>
+    <view class="function-grid">
+      <view class="function-item" bindtap="roleManagement">
+        <view class="function-icon" style="color: #0052D9;">
+          <t-icon name="user-setting" size="40rpx" />
+        </view>
+        <text class="function-text">角色管理</text>
+      </view>
+      <view class="function-item" bindtap="permissionManagement">
+        <view class="function-icon" style="color: #00A870;">
+          <t-icon name="lock" size="40rpx" />
+        </view>
+        <text class="function-text">权限管理</text>
+      </view>
+      <view class="function-item" bindtap="financeManagement">
+        <view class="function-icon" style="color: #E37318;">
+          <t-icon name="money" size="40rpx" />
+        </view>
+        <text class="function-text">财务管理</text>
+      </view>
+      <view class="function-item" bindtap="platformConfig">
+        <view class="function-icon" style="color: #8B5CF6;">
+          <t-icon name="setting" size="40rpx" />
+        </view>
+        <text class="function-text">平台配置</text>
+      </view>
+      <view class="function-item" bindtap="exportData">
+        <view class="function-icon" style="color: #FF6B6B;">
+          <t-icon name="download" size="40rpx" />
+        </view>
+        <text class="function-text">数据导出</text>
+      </view>
+      <view class="function-item" bindtap="systemLogs">
+        <view class="function-icon" style="color: #4ECDC4;">
+          <t-icon name="file" size="40rpx" />
+        </view>
+        <text class="function-text">系统日志</text>
+      </view>
+    </view>
+  </view>
+</view>提价

@@ -1,0 +1,88 @@
+<view class="test-container">
+  <!-- 测试标题 -->
+  <view class="test-header">
+    <t-icon name="check-circle" size="48rpx" color="#0052D9" />
+    <text class="test-title">多角色登录系统测试</text>
+  </view>
+
+  <!-- 测试状态 -->
+  <view class="test-status">
+    <t-cell-group>
+      <t-cell title="测试状态" note="{{testStatus === 'ready' ? '准备就绪' : testStatus === 'running' ? '正在测试' : '测试完成'}}" />
+      <t-cell title="当前进度" note="{{currentTest}}" wx:if="{{testStatus === 'running'}}" />
+    </t-cell-group>
+  </view>
+
+  <!-- 测试结果摘要 -->
+  <view class="test-summary" wx:if="{{testSummary}}">
+    <t-cell-group title="测试结果摘要">
+      <t-cell title="总测试数" note="{{testSummary.total}}" />
+      <t-cell title="通过测试" note="{{testSummary.passed}}" />
+      <t-cell title="失败测试" note="{{testSummary.failed}}" />
+      <t-cell title="成功率" note="{{testSummary.successRate}}%" />
+    </t-cell-group>
+  </view>
+
+  <!-- 测试操作按钮 -->
+  <view class="test-actions">
+    <t-button 
+      theme="primary" 
+      size="large" 
+      bind:tap="startTest"
+      loading="{{testStatus === 'running'}}"
+      disabled="{{testStatus === 'running'}}"
+    >
+      {{testStatus === 'ready' ? '开始测试' : testStatus === 'running' ? '测试中...' : '重新测试'}}
+    </t-button>
+    
+    <t-button 
+      theme="light" 
+      size="large" 
+      bind:tap="resetTest"
+      wx:if="{{testStatus === 'completed'}}"
+    >
+      重置测试
+    </t-button>
+  </view>
+
+  <!-- 详细测试结果 -->
+  <view class="test-details" wx:if="{{testResults.length > 0}}">
+    <view class="details-header" bind:tap="toggleDetails">
+      <text class="details-title">详细测试结果</text>
+      <t-icon 
+        name="{{showDetails ? 'chevron-up' : 'chevron-down'}}" 
+        size="32rpx" 
+        color="#666"
+      />
+    </view>
+    
+    <view class="details-content" wx:if="{{showDetails}}">
+      <view 
+        class="test-item {{item.success ? 'success' : 'failed'}}"
+        wx:for="{{testResults}}"
+        wx:key="index"
+        bind:tap="viewTestDetail"
+        data-index="{{index}}"
+      >
+        <view class="test-item-header">
+          <t-icon 
+            name="{{item.success ? 'check-circle-filled' : 'close-circle-filled'}}" 
+            size="32rpx" 
+            color="{{item.success ? '#00A870' : '#E34D59'}}"
+          />
+          <text class="test-item-name">{{item.name}}</text>
+        </view>
+        <text class="test-item-message">{{item.message}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 测试说明 -->
+  <view class="test-info">
+    <t-cell-group title="测试说明">
+      <t-cell title="测试范围" note="登录流程、权限隔离、页面访问控制" />
+      <t-cell title="测试环境" note="微信小程序开发环境" />
+      <t-cell title="预期结果" note="所有核心功能正常，权限隔离有效" />
+    </t-cell-group>
+  </view>
+</view>

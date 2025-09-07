@@ -1,0 +1,93 @@
+<!-- pages/gasStation/index.wxml -->
+<view class="container">
+  <!-- 顶部地图搜索区域 -->
+  <view class="map-search">
+    <map class="map" longitude="114.05371" latitude="22.53332" scale="12" show-location></map>
+    <view class="search-box">
+      <t-search
+        value="{{searchValue}}"
+        placeholder="搜索地点、商家"
+        bind:change="onSearch"
+        center
+        shape="round"
+      />
+    </view>
+  </view>
+  
+  <!-- 服务类型选择 -->
+  <view class="service-types">
+    <view class="service-item active">柴油</view>
+    <view class="service-item">维修</view>
+    <view class="service-item">汽油</view>
+    <view class="service-item">充电</view>
+    <view class="service-item">更多服务，敬请期待</view>
+  </view>
+  
+  <!-- 筛选条件 -->
+  <view class="filter-bar">
+    <view class="filter-item" bindtap="selectRegion">
+      <text>{{region}}</text>
+      <t-icon name="chevron-down" size="16" />
+    </view>
+    <view class="filter-item" bindtap="selectSort">
+      <text>{{selectedSort}}</text>
+      <t-icon name="chevron-down" size="16" />
+    </view>
+    <view class="filter-item" bindtap="selectBrand">
+      <text>{{selectedBrand}}</text>
+      <t-icon name="chevron-down" size="16" />
+    </view>
+    <view class="filter-item" bindtap="selectFilter">
+      <text>{{selectedFilter}}</text>
+      <t-icon name="chevron-down" size="16" />
+    </view>
+  </view>
+  
+  <!-- 城市列表 -->
+  <view class="city-list">
+    <scroll-view scroll-y class="city-sidebar">
+      <view 
+        wx:for="{{cities}}" 
+        wx:key="index" 
+        class="city-item {{selectedCity === item ? 'active' : ''}}"
+        bindtap="selectCity"
+        data-city="{{item}}"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+    
+    <!-- 加油站列表 -->
+    <view class="station-list">
+      <view class="region-title">{{selectedCity}}-{{selectedCity === '龙岗区' ? '深圳市' : selectedCity}}</view>
+      
+      <view 
+        wx:for="{{gasStations}}" 
+        wx:key="id" 
+        class="station-card"
+        bindtap="viewStationDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="station-header">
+          <view class="station-name">{{item.name}}</view>
+          <view class="station-distance">
+            <t-tag theme="primary" variant="light" size="small">距离最近</t-tag>
+            {{item.distance}}km
+          </view>
+        </view>
+        
+        <view class="station-address">{{item.address}}</view>
+        
+        <view class="station-price">
+          <view class="price-info">
+            <text class="price-label">顺象价 ¥</text>
+            <text class="price-value">{{item.price}}</text>
+            <text class="price-original">油站价 ¥ {{item.originalPrice}}</text>
+            <text class="price-discount">直降{{item.discount}}元</text>
+          </view>
+          <view class="detail-btn">详情</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

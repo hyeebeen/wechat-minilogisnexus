@@ -1,0 +1,155 @@
+<view class="auth-container">
+  <!-- 进度指示器 -->
+  <view class="progress-section">
+    <view class="progress-header">
+      <view class="role-info">
+        <t-icon name="{{roleInfo.icon}}" size="48rpx" color="{{roleInfo.color}}" />
+        <text class="role-name">{{roleInfo.name}}认证</text>
+      </view>
+    </view>
+    
+    <view class="progress-steps">
+      <view class="step-item {{authStep >= 1 ? 'active' : ''}} {{authStep > 1 ? 'completed' : ''}}">
+        <view class="step-circle">
+          <t-icon wx:if="{{authStep > 1}}" name="check" size="32rpx" color="#fff" />
+          <text wx:else>1</text>
+        </view>
+        <text class="step-text">填写资料</text>
+      </view>
+      
+      <view class="step-line {{authStep > 1 ? 'completed' : ''}}"></view>
+      
+      <view class="step-item {{authStep >= 2 ? 'active' : ''}} {{authStep > 2 ? 'completed' : ''}}">
+        <view class="step-circle">
+          <t-icon wx:if="{{authStep > 2}}" name="check" size="32rpx" color="#fff" />
+          <text wx:else>2</text>
+        </view>
+        <text class="step-text">上传证件</text>
+      </view>
+      
+      <view class="step-line {{authStep > 2 ? 'completed' : ''}}"></view>
+      
+      <view class="step-item {{authStep >= 3 ? 'active' : ''}}">
+        <view class="step-circle">
+          <t-icon wx:if="{{authStep > 3}}" name="check" size="32rpx" color="#fff" />
+          <text wx:else>3</text>
+        </view>
+        <text class="step-text">等待审核</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 步骤1: 填写资料 -->
+  <view wx:if="{{authStep === 1}}" class="form-section">
+    <view class="section-title">基本信息</view>
+    <view class="form-content">
+      <view wx:for="{{roleInfo.fields}}" wx:key="key" class="form-item">
+        <view class="form-label">
+          {{item.label}}
+          <text wx:if="{{item.required}}" class="required">*</text>
+        </view>
+        <t-input
+          placeholder="请输入{{item.label}}"
+          value="{{formData[item.key]}}"
+          data-field="{{item.key}}"
+          bind:change="onFormInput"
+          clearable
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 步骤2: 上传证件 -->
+  <view wx:if="{{authStep === 2}}" class="upload-section">
+    <view class="section-title">证件上传</view>
+    <view class="upload-content">
+      <view wx:for="{{roleInfo.documents}}" wx:key="key" class="upload-item">
+        <view class="upload-label">
+          {{item.label}}
+          <text wx:if="{{item.required}}" class="required">*</text>
+        </view>
+        
+        <view class="upload-area">
+          <view 
+            wx:if="{{!item.uploaded}}"
+            class="upload-placeholder"
+            data-doc-type="{{item.key}}"
+            bindtap="chooseImage"
+          >
+            <t-icon name="add" size="64rpx" color="#ccc" />
+            <text class="upload-text">点击上传{{item.label}}</text>
+          </view>
+          
+          <view 
+            wx:else
+            class="uploaded-image"
+            data-url="{{item.uploadedUrl}}"
+            bindtap="previewImage"
+          >
+            <image 
+              src="{{item.uploadedUrl}}" 
+              mode="aspectFill"
+            />
+            <view 
+              class="delete-btn"
+              data-doc-type="{{item.key}}"
+              bindtap="deleteImage"
+              catchtap="deleteImage"
+            >
+              <t-icon name="close" size="32rpx" color="#fff" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 步骤3: 等待审核 -->
+  <view wx:if="{{authStep === 3}}" class="result-section">
+    <view class="result-content">
+      <t-icon name="check-circle" size="120rpx" color="#00A870" />
+      <view class="result-title">认证资料已提交</view>
+      <view class="result-desc">
+        您的{{roleInfo.name}}认证资料已成功提交，我们将在1-3个工作日内完成审核，请耐心等待。
+      </view>
+      
+      <view class="result-tips">
+        <view class="tip-item">
+          <t-icon name="time" size="32rpx" color="#666" />
+          <text>审核时间：1-3个工作日</text>
+        </view>
+        <view class="tip-item">
+          <t-icon name="notification" size="32rpx" color="#666" />
+          <text>审核结果将通过短信通知</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-actions">
+    <view wx:if="{{authStep < 3}}" class="action-buttons">
+      <view wx:if="{{authStep > 1}}" class="back-btn">
+        <t-button variant="outline" size="large" bind:tap="prevStep">
+          上一步
+        </t-button>
+      </view>
+      <view class="next-btn">
+        <t-button 
+          theme="primary" 
+          size="large" 
+          loading="{{loading}}"
+          bind:tap="nextStep"
+        >
+          {{authStep === 1 ? '下一步' : '提交认证'}}
+        </t-button>
+      </view>
+    </view>
+    
+    <view wx:if="{{authStep === 3}}" class="complete-btn">
+      <t-button theme="primary" size="large" bind:tap="completeAuth">
+        进入平台
+      </t-button>
+    </view>
+  </view>
+</view>

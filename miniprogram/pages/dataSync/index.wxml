@@ -1,0 +1,117 @@
+<!-- pages/dataSync/index.wxml -->
+<view class="data-sync-container">
+  <t-navbar title="数据同步" left-arrow />
+  
+  <!-- 同步状态卡片 -->
+  <view class="status-card">
+    <view class="status-header">
+      <view class="status-title">同步状态</view>
+      <view class="network-status {{networkStatus === '在线' ? 'online' : 'offline'}}">
+        <t-icon name="{{networkStatus === '在线' ? 'check-circle-filled' : 'close-circle-filled'}}" size="16" />
+        <text>{{networkStatus}}</text>
+      </view>
+    </view>
+    
+    <view class="status-content">
+      <view class="status-item">
+        <view class="status-label">当前状态</view>
+        <view class="status-value">{{syncStatus}}</view>
+      </view>
+      <view class="status-item">
+        <view class="status-label">待同步项</view>
+        <view class="status-value">{{pendingCount}}</view>
+      </view>
+      <view class="status-item">
+        <view class="status-label">最后同步</view>
+        <view class="status-value">{{lastSyncTime}}</view>
+      </view>
+    </view>
+    
+    <view class="status-action">
+      <t-button theme="primary" block loading="{{isLoading}}" bind:tap="handleSync">立即同步</t-button>
+    </view>
+  </view>
+  
+  <!-- 数据统计卡片 -->
+  <view class="data-stats-card">
+    <view class="card-title">本地数据统计</view>
+    
+    <t-cell-group>
+      <t-cell
+        title="车辆数据"
+        note="{{dataStats.vehicle}} 条"
+        hover
+        arrow
+        data-type="vehicle"
+        bind:tap="viewDataDetails"
+      >
+        <t-icon name="car" slot="left-icon" />
+      </t-cell>
+      
+      <t-cell
+        title="司机数据"
+        note="{{dataStats.driver}} 条"
+        hover
+        arrow
+        data-type="driver"
+        bind:tap="viewDataDetails"
+      >
+        <t-icon name="user" slot="left-icon" />
+      </t-cell>
+      
+      <t-cell
+        title="维修记录"
+        note="{{dataStats.maintenance}} 条"
+        hover
+        arrow
+        data-type="maintenance"
+        bind:tap="viewDataDetails"
+      >
+        <t-icon name="tools" slot="left-icon" />
+      </t-cell>
+      
+      <t-cell
+        title="支出记录"
+        note="{{dataStats.expense}} 条"
+        hover
+        arrow
+        data-type="expense"
+        bind:tap="viewDataDetails"
+      >
+        <t-icon name="money-circle" slot="left-icon" />
+      </t-cell>
+      
+      <t-cell
+        title="充电记录"
+        note="{{dataStats.charging}} 条"
+        hover
+        arrow
+        data-type="charging"
+        bind:tap="viewDataDetails"
+      >
+        <t-icon name="flash" slot="left-icon" />
+      </t-cell>
+    </t-cell-group>
+  </view>
+  
+  <!-- 高级选项 -->
+  <view class="advanced-options">
+    <view class="card-title">高级选项</view>
+    
+    <t-cell-group>
+      <t-cell
+        title="清除本地数据"
+        hover
+        arrow
+        t-class="danger-cell"
+        bind:tap="clearLocalData"
+      >
+        <t-icon name="delete" slot="left-icon" color="#FF4D4F" />
+      </t-cell>
+    </t-cell-group>
+    
+    <view class="warning-text">
+      清除本地数据将删除所有未同步的内容，请谨慎操作！
+    </view>
+  </view>
+</view>

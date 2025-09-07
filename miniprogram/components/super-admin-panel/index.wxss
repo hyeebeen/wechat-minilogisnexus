@@ -1,0 +1,183 @@
+.super-admin-panel {
+  position: fixed;
+  top: 20rpx;
+  right: 20rpx;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+/* 收缩状态样式 */
+.super-admin-panel.collapsed {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.panel-trigger {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(102, 126, 234, 0.4);
+  cursor: pointer;
+  animation: pulse 2s infinite;
+}
+
+.trigger-icon {
+  font-size: 32rpx;
+  color: white;
+}
+
+/* 脉冲动画 */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 4rpx 20rpx rgba(102, 126, 234, 0.4);
+  }
+  50% {
+    box-shadow: 0 4rpx 30rpx rgba(102, 126, 234, 0.6);
+    transform: scale(1.05);
+  }
+  100% {
+    box-shadow: 0 4rpx 20rpx rgba(102, 126, 234, 0.4);
+  }
+}
+
+/* 展开状态样式 */
+.super-admin-panel.expanded {
+  width: 400rpx;
+  min-height: 300rpx;
+}
+
+.panel-content {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 40rpx rgba(102, 126, 234, 0.3);
+  color: white;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.panel-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.collapse-btn {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  padding: 10rpx;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.role-info {
+  margin-bottom: 25rpx;
+  padding: 15rpx 20rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.role-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-right: 10rpx;
+}
+
+.role-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+.panel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.action-btn {
+  padding: 20rpx 30rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.switch-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.switch-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2rpx);
+}
+
+.exit-btn {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  color: white;
+}
+
+.exit-btn:hover {
+  background: linear-gradient(135deg, #ff5252 0%, #e53935 100%);
+  transform: translateY(-2rpx);
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .super-admin-panel.expanded {
+    width: 350rpx;
+    right: 10rpx;
+    top: 10rpx;
+  }
+  
+  .panel-content {
+    padding: 25rpx;
+  }
+  
+  .panel-title {
+    font-size: 26rpx;
+  }
+  
+  .action-btn {
+    padding: 18rpx 25rpx;
+    font-size: 24rpx;
+  }
+}

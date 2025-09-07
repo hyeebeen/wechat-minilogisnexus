@@ -1,0 +1,67 @@
+<!-- pages/expenseForm/index.wxml -->
+<view class="expense-form-container">
+  <t-navbar title="添加其他支出" left-arrow bind:go-back="cancel">
+    <sync-status slot="right" status="{{syncStatus}}" bind:tap="showSyncStatus" />
+  </t-navbar>
+  
+  <view class="form-content">
+    <t-cell-group>
+      <!-- 支出日期 -->
+      <t-cell title="支出日期" required hover arrow>
+        <t-date-time-picker
+          slot="footer"
+          mode="date"
+          value="{{formData.date}}"
+          bind:change="onDateChange"
+        />
+      </t-cell>
+      
+      <!-- 支出类别 -->
+      <t-cell title="支出类别" required hover arrow>
+        <t-picker
+          slot="footer"
+          value="{{formData.category}}"
+          mode="selector"
+          range="{{categoryOptions}}"
+          range-key="label"
+          bind:change="onCategoryChange"
+        />
+      </t-cell>
+      
+      <!-- 支出描述 -->
+      <t-cell title="支出描述" hover>
+        <t-textarea
+          slot="footer"
+          value="{{formData.description}}"
+          placeholder="请输入支出详情描述"
+          maxlength="200"
+          indicator
+          bind:change="onDescriptionInput"
+        />
+      </t-cell>
+      
+      <!-- 支出金额 -->
+      <t-cell title="支出金额" required hover>
+        <t-input
+          slot="footer"
+          value="{{formData.amount}}"
+          placeholder="请输入支出金额"
+          type="digit"
+          suffix="元"
+          bind:change="onAmountInput"
+        />
+      </t-cell>
+    </t-cell-group>
+    
+  <!-- 提交按钮 -->
+  <view class="form-buttons">
+    <t-button theme="light" size="large" block bind:tap="cancel">取消</t-button>
+    <t-button theme="primary" size="large" block bind:tap="submitForm">提交</t-button>
+  </view>
+  
+  <!-- 测试按钮 (仅用于开发测试) -->
+  <view class="test-button" wx:if="{{true}}">
+    <t-button theme="danger" variant="outline" size="small" bind:tap="testDataSync">测试数据同步</t-button>
+  </view>
+  </view>
+</view>

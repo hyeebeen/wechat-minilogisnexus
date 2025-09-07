@@ -1,0 +1,464 @@
+/* pages/chargingStationDetail/index.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 30rpx;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  background-color: #fff;
+  padding: 0 30rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-back {
+  padding: 10rpx;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.nav-action {
+  padding: 10rpx;
+  margin-left: 20rpx;
+}
+
+/* 分享菜单 */
+.share-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.share-menu.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.share-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.share-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 30rpx;
+}
+
+.share-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.share-options {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0 40rpx;
+}
+
+.share-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.share-option text {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.share-cancel {
+  height: 90rpx;
+  line-height: 90rpx;
+  text-align: center;
+  font-size: 32rpx;
+  color: #333;
+  border-top: 1rpx solid #eee;
+}
+
+/* 充电站基本信息 */
+.station-header {
+  background-color: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.station-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.station-name {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #333;
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.station-address-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  color: #666;
+  font-size: 28rpx;
+}
+
+.station-address {
+  flex: 1;
+  margin: 0 16rpx;
+}
+
+.station-distance {
+  color: #1A73E8;
+  font-weight: 500;
+}
+
+.station-info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.info-value.price {
+  color: #1A73E8;
+}
+
+.station-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.price-label {
+  font-size: 28rpx;
+  color: #1A73E8;
+}
+
+.price-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1A73E8;
+  margin-right: 16rpx;
+}
+
+.price-original {
+  font-size: 28rpx;
+  color: #999;
+  margin-right: 16rpx;
+  text-decoration: line-through;
+}
+
+.price-discount {
+  font-size: 28rpx;
+  color: #1A73E8;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  background-color: #fff;
+  padding: 20rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.action-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-button text {
+  margin-top: 10rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 标签页 */
+.custom-tabs {
+  background-color: #fff;
+}
+
+/* 充电桩列表 */
+.chargers-list {
+  background-color: #fff;
+  padding: 30rpx;
+}
+
+.chargers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.chargers-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.chargers-count {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.charger-item {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.charger-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.charger-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.charger-power {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.charger-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-tag {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.status-tag.available {
+  background-color: #e8f5e9;
+  color: #4caf50;
+}
+
+.status-tag.occupied {
+  background-color: #ffebee;
+  color: #f44336;
+}
+
+.charger-price {
+  font-size: 28rpx;
+  color: #1A73E8;
+  font-weight: 500;
+}
+
+.charger-queue {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.charger-queue text {
+  margin-left: 8rpx;
+}
+
+/* 评价列表 */
+.comments-list {
+  background-color: #fff;
+  padding: 30rpx;
+}
+
+.comments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.comments-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.comments-count {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.comment-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.comment-user {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.user-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.comment-rating {
+  display: flex;
+}
+
+.comment-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.comment-content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* 详情信息 */
+.detail-info {
+  background-color: #fff;
+  padding: 30rpx;
+}
+
+.detail-section {
+  margin-bottom: 30rpx;
+}
+
+.detail-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.detail-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.detail-value.rating {
+  display: flex;
+  align-items: center;
+}
+
+.rating-stars {
+  display: flex;
+  margin-left: 10rpx;
+}
+
+.facility-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.facility-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 25%;
+  margin-bottom: 20rpx;
+}
+
+.facility-item text {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #666;
+}

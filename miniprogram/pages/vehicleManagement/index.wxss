@@ -1,0 +1,98 @@
+/* pages/vehicleManagement/index.wxss */
+.container {
+  padding: 0 30rpx;
+  background-color: var(--background-color);
+}
+
+.header {
+  padding: 30rpx 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 500;
+}
+
+.search-filter {
+  margin-bottom: 30rpx;
+}
+
+.vehicle-list {
+  width: 100%;
+}
+
+.vehicle-card {
+  background-color: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.vehicle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.plate-number {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.status {
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.status-normal {
+  background-color: #E6F7FF;
+  color: #1890FF;
+}
+
+.status-maintenance {
+  background-color: #FFF7E6;
+  color: #FA8C16;
+}
+
+.status-scrapped {
+  background-color: #FFF1F0;
+  color: #FF4D4F;
+}
+
+.vehicle-info {
+  padding: 20rpx 0;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.label {
+  width: 180rpx;
+  color: var(--text-color-light);
+  font-size: 28rpx;
+}
+
+.value {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.vehicle-actions {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20rpx;
+  border-top: 1px solid var(--border-color);
+}
+
+.vehicle-actions t-button {
+  margin: 0 10rpx;
+}

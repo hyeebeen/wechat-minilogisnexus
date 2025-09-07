@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "身份认证",
+  "navigationBarBackgroundColor": "#0052D9",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f7fa",
+  "usingComponents": {
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-input": "tdesign-miniprogram/input/input",
+    "t-icon": "tdesign-miniprogram/icon/icon"
+  }
+}

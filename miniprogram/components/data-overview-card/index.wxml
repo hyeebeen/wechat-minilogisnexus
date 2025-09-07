@@ -1,0 +1,21 @@
+<!-- components/data-overview-card/index.wxml -->
+<view class="overview-card glass-card {{loading ? 'loading' : ''}}" bindtap="onCardTap">
+  <view class="card-content">
+    <view class="overview-icon {{iconClass}}">
+      <t-icon name="{{iconName}}" size="24" />
+      <view wx:if="{{loading}}" class="loading-spinner"></view>
+    </view>
+    
+    <view class="overview-content">
+      <text class="overview-value {{loading ? 'skeleton' : ''}}">
+        {{loading ? '---' : value}}
+      </text>
+      <text class="overview-label">{{label}}</text>
+      
+      <view wx:if="{{!loading && trend}}" class="overview-trend {{trend > 0 ? 'positive' : 'negative'}}">
+        <t-icon name="{{trend > 0 ? 'chevron-up' : 'chevron-down'}}" size="12" />
+        <text>{{trend > 0 ? '+' : ''}}{{trend}}%</text>
+      </view>
+    </view>
+  </view>
+</view>

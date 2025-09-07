@@ -1,0 +1,17 @@
+/* pages/expenseApproval/index.wxss */
+.expense-approval-container {
+  padding-bottom: 40rpx;
+}
+
+.filter-section {
+  margin-bottom: 20rpx;
+}
+
+.expense-list {
+  padding: 0 20rpx;
+}
+
+.cell-footer {
+  display: flex;
+  gap: 16rpx;
+}
